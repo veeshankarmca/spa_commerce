@@ -11,6 +11,8 @@ import {
   CommandService,
   GlobalMessageService,
   GlobalMessageType,
+  ProductScope,
+  ProductService,
   RoutingService,
   UserIdService,
 } from '@spartacus/core';
@@ -28,6 +30,8 @@ import {
 import { MultiCartFacade } from '@spartacus/cart/base/root';
 import {
   catchError,
+  combineLatest,
+  filter,
   map,
   Observable,
   of,
@@ -49,7 +53,7 @@ export class PunchoutService implements PunchoutFacade {
   protected multiCartFacade = inject(MultiCartFacade);
   protected userIdService = inject(UserIdService);
   protected globalMessageService = inject(GlobalMessageService);
-
+  protected productService = inject(ProductService);
   /**
    * punchoutSession ajax request will always return same response during a punchout session.
    * To avoid multiple server calls, punchoutSession OCC API response  is stored into cachedPunchoutSessionResponse.
@@ -302,10 +306,37 @@ export class PunchoutService implements PunchoutFacade {
       punchoutSession?.punchOutLevel === PunchOutLevel.PRODUCT &&
       punchoutSession?.selectedItem
     ) {
-      this.routingService.go({
-        cxRoute: 'product',
-        params: { code: punchoutSession.selectedItem, name: '' },
-      });
+      // product name needs to be fetched to route to product page.
+      combineLatest([
+        this.productService.get(
+          punchoutSession.selectedItem,
+          ProductScope.DETAILS
+        ),
+        this.productService.hasError(
+          punchoutSession.selectedItem,
+          ProductScope.DETAILS
+        ),
+      ])
+        .pipe(
+          filter(([product, hasError]) => {
+            return (!!product && !hasError) || hasError;
+          }),
+          take(1)
+        )
+        .subscribe({
+          next: ([product, hasError]) => {
+            if (!!product && !hasError) {
+              this.routingService.go({
+                cxRoute: 'product',
+                params: product,
+              });
+            }
+            if (hasError) {
+              // note that an error message is displayed when hasError is true.
+              this.routingService.go('/');
+            }
+          },
+        });
       return;
     }
     if (punchoutSession?.punchOutOperation === PunchOutOperation.EDIT) {
