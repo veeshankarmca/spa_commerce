@@ -11,6 +11,9 @@ import {
   CommandService,
   GlobalMessageService,
   GlobalMessageType,
+  Product,
+  ProductScope,
+  ProductService,
   RoutingService,
   UserIdService,
 } from '@spartacus/core';
@@ -49,7 +52,7 @@ export class PunchoutService implements PunchoutFacade {
   protected multiCartFacade = inject(MultiCartFacade);
   protected userIdService = inject(UserIdService);
   protected globalMessageService = inject(GlobalMessageService);
-
+  protected productService = inject(ProductService);
   /**
    * punchoutSession ajax request will always return same response during a punchout session.
    * To avoid multiple server calls, punchoutSession OCC API response  is stored into cachedPunchoutSessionResponse.
@@ -77,34 +80,42 @@ export class PunchoutService implements PunchoutFacade {
 
     return this.punchoutAuthService.silentLogout(payload?.isPageRefresh).pipe(
       switchMap(() => this.requestPunchoutSession(payload.punchoutSessionId)),
-      map((punchoutSession) => {
-        if (punchoutSession?.token?.accessToken) {
-          this.punchoutAuthService.loginWithToken(
-            punchoutSession.token.accessToken
-          );
-          this.loadCart(punchoutSession.cartId).subscribe();
-          this.punchoutStoreService.setPunchoutState({
-            punchoutSessionId: payload.punchoutSessionId,
-            punchoutSession: { ...punchoutSession },
-          });
-          if (
-            punchoutSession.punchOutOperation === PunchOutOperation.EDIT &&
-            punchoutSession?.cartId &&
-            !payload?.isPageRefresh
-          ) {
-            this.setPunchoutInitialRequisition();
-          }
-          if (!payload?.isPageRefresh) {
-            this.routeToTargetPage(punchoutSession);
-          }
-        }
+      switchMap((punchoutSession) =>
+        this.productService
+          .get(punchoutSession.selectedItem, ProductScope.DETAILS)
+          .pipe(
+            map((product) => {
+              console.log(punchoutSession, product);
+              if (punchoutSession?.token?.accessToken) {
+                this.punchoutAuthService.loginWithToken(
+                  punchoutSession.token.accessToken
+                );
+                this.loadCart(punchoutSession.cartId).subscribe();
+                this.punchoutStoreService.setPunchoutState({
+                  punchoutSessionId: payload.punchoutSessionId,
+                  punchoutSession: { ...punchoutSession },
+                });
+                if (
+                  punchoutSession.punchOutOperation ===
+                    PunchOutOperation.EDIT &&
+                  punchoutSession?.cartId &&
+                  !payload?.isPageRefresh
+                ) {
+                  this.setPunchoutInitialRequisition();
+                }
+                if (!payload?.isPageRefresh) {
+                  this.routeToTargetPage(punchoutSession, product);
+                }
+              }
 
-        return punchoutSession;
-      }),
-      catchError((error) => {
-        this.punchoutAuthService.endPunchoutSession();
-        return throwError(() => new Error(error));
-      })
+              return punchoutSession;
+            }),
+            catchError((error) => {
+              this.punchoutAuthService.endPunchoutSession();
+              return throwError(() => new Error(error));
+            })
+          )
+      )
     );
   });
 
@@ -295,16 +306,20 @@ export class PunchoutService implements PunchoutFacade {
     this.openRequisitionPage();
   }
 
-  protected routeToTargetPage(punchoutSession: PunchoutSession) {
+  protected routeToTargetPage(
+    punchoutSession: PunchoutSession,
+    product?: Product
+  ) {
     if (
       (punchoutSession?.punchOutOperation === PunchOutOperation.CREATE ||
         punchoutSession?.punchOutOperation === PunchOutOperation.EDIT) &&
       punchoutSession?.punchOutLevel === PunchOutLevel.PRODUCT &&
-      punchoutSession?.selectedItem
+      punchoutSession?.selectedItem &&
+      product?.name
     ) {
       this.routingService.go({
         cxRoute: 'product',
-        params: { code: punchoutSession.selectedItem, name: '' },
+        params: product,
       });
       return;
     }
