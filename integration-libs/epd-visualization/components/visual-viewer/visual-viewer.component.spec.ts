@@ -263,12 +263,12 @@ describe('VisualViewerComponent', () => {
       };
 
       TestBed.configureTestingModule({
-        declarations: [VisualViewerComponent],
         imports: [
           I18nTestingModule,
           VisualViewerToolbarButtonModule,
           VisualViewerAnimationSliderModule,
           SpinnerModule,
+          VisualViewerComponent,
         ],
         providers: [
           provideConfigFactory(getTestConfig),
@@ -305,11 +305,11 @@ describe('VisualViewerComponent', () => {
 
     beforeEach(() => {
       TestBed.configureTestingModule({
-        declarations: [VisualViewerComponent],
         imports: [
           I18nTestingModule,
           VisualViewerToolbarButtonModule,
           VisualViewerAnimationSliderModule,
+          VisualViewerComponent,
         ],
         providers: [
           provideConfigFactory(getTestConfig),

@@ -17,8 +17,8 @@ import { OpfCheckoutReviewCartDetailsComponent } from './opf-checkout-review-car
     UrlModule,
     PromotionsModule,
     OutletModule,
+    OpfCheckoutReviewCartDetailsComponent,
   ],
-  declarations: [OpfCheckoutReviewCartDetailsComponent],
   exports: [OpfCheckoutReviewCartDetailsComponent],
 })
 export class OpfCheckoutReviewCartDetailsModule {}

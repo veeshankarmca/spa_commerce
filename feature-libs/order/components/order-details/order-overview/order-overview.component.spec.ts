@@ -18,17 +18,14 @@ import { OrderOverviewComponentService } from './order-overview-component.servic
 @Component({
   selector: 'cx-card',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class MockCardComponent {
   @Input()
   content: Card;
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform() {}
 }
@@ -163,8 +160,12 @@ describe('OrderOverviewComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule],
-      declarations: [OrderOverviewComponent, MockCardComponent, MockUrlPipe],
+      imports: [
+        I18nTestingModule,
+        OrderOverviewComponent,
+        MockCardComponent,
+        MockUrlPipe,
+      ],
       providers: [
         { provide: TranslationService, useClass: MockTranslationService },
         {

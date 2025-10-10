@@ -39,18 +39,12 @@ class MockCheckoutStepService implements Partial<CheckoutStepService> {
   activeStepIndex$: Observable<number> = of(0);
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockTranslateUrlPipe implements PipeTransform {
   transform(): any {}
 }
 
-@Pipe({
-  name: 'cxMultiLine',
-  standalone: false,
-})
+@Pipe({ name: 'cxMultiLine' })
 class MockMultiLinePipe implements PipeTransform {
   transform(value: string): string {
     return value;
@@ -69,8 +63,8 @@ describe('CheckoutProgressComponent', () => {
       getActive: () => of('en'),
     };
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
         CheckoutProgressComponent,
         MockTranslateUrlPipe,
         MockMultiLinePipe,

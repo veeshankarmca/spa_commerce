@@ -17,6 +17,8 @@ import {
   UntypedFormBuilder,
   UntypedFormGroup,
   Validators,
+  FormsModule,
+  ReactiveFormsModule,
 } from '@angular/forms';
 import {
   CurrencyService,
@@ -26,12 +28,31 @@ import {
 import { OrderFacade } from '@spartacus/order/root';
 import { LaunchDialogService, LAUNCH_CALLER } from '@spartacus/storefront';
 import { combineLatest, map, Observable } from 'rxjs';
+import { FormRequiredLegendComponent } from '@spartacus/storefront';
+import { RouterLink } from '@angular/router';
+import { FormRequiredAsterisksComponent } from '@spartacus/storefront';
+import { FormErrorsComponent } from '@spartacus/storefront';
+import { AtMessageDirective } from '@spartacus/storefront';
+import { AsyncPipe } from '@angular/common';
+import { UrlPipe } from '@spartacus/core';
+import { TranslatePipe } from '@spartacus/core';
 
 @Component({
   selector: 'cx-place-order',
   templateUrl: './checkout-place-order.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [
+    FormRequiredLegendComponent,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterLink,
+    FormRequiredAsterisksComponent,
+    FormErrorsComponent,
+    AtMessageDirective,
+    AsyncPipe,
+    UrlPipe,
+    TranslatePipe,
+  ],
 })
 export class CheckoutPlaceOrderComponent implements OnDestroy, OnInit {
   placedOrder: void | Observable<ComponentRef<any> | undefined>;

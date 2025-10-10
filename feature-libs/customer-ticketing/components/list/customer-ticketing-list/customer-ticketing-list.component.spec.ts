@@ -149,7 +149,7 @@ const mockTicketList2: TicketList = {
 @Component({
   template: '',
   selector: 'cx-pagination',
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class MockPaginationComponent {
   @Input() pagination: any;
@@ -158,7 +158,7 @@ class MockPaginationComponent {
 @Component({
   template: '',
   selector: 'cx-sorting',
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class MockSortingComponent {
   @Input() sortOptions: any;
@@ -168,10 +168,7 @@ class MockSortingComponent {
   @Output() sortListEvent = new EventEmitter<string>();
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform() {}
 }
@@ -199,7 +196,7 @@ class MockCustomerTicketingFacade {
 }
 @Component({
   selector: 'cx-customer-ticketing-create',
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class MockCustomerTicketingCreateComponent {}
 
@@ -211,8 +208,8 @@ describe('CustomerTicketingListComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
         CustomerTicketingListComponent,
         MockPaginationComponent,
         MockSortingComponent,

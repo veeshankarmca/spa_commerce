@@ -66,7 +66,7 @@ class MockCurrentProductService {
 @Component({
   selector: 'cx-media',
   template: '',
-  standalone: false,
+  imports: [LcpContextDirectiveModule, FeaturesConfigModule],
 })
 class MockMediaComponent {
   @Input() container;
@@ -83,7 +83,7 @@ class MockMediaComponent {
       ></ng-container>
     </ng-container>
   `,
-  standalone: false,
+  imports: [LcpContextDirectiveModule, FeaturesConfigModule],
 })
 class MockCarouselComponent {
   @Input() items;
@@ -102,7 +102,7 @@ class MockCarouselComponent {
       ></ng-container>
     </ng-container>
   `,
-  standalone: false,
+  imports: [LcpContextDirectiveModule, FeaturesConfigModule],
 })
 class MockCarouselScrollingComponent {
   @Input() items;
@@ -140,8 +140,9 @@ describe('ProductImagesComponent', () => {
     mockLcpPresence$ = new BehaviorSubject<LcpPresence>(LcpPresence.NO_LCP);
 
     TestBed.configureTestingModule({
-      imports: [LcpContextDirectiveModule, FeaturesConfigModule],
-      declarations: [
+      imports: [
+        LcpContextDirectiveModule,
+        FeaturesConfigModule,
         ProductImagesComponent,
         MockMediaComponent,
         MockCarouselComponent,

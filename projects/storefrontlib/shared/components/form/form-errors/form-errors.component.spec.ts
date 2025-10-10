@@ -26,7 +26,7 @@ describe('FormErrors', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule],
+      imports: [I18nTestingModule, FormErrorsComponent, MockFeatureDirective],
       providers: [
         FeatureConfigService,
         {
@@ -34,7 +34,6 @@ describe('FormErrors', () => {
           useClass: MockFeatureConfigService,
         },
       ],
-      declarations: [FormErrorsComponent, MockFeatureDirective],
     }).compileComponents();
   }));
 

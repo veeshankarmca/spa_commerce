@@ -28,10 +28,7 @@ import {
 import { BehaviorSubject } from 'rxjs';
 import { ProductCarouselItemComponent } from './product-carousel-item.component';
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform() {}
 }
@@ -39,10 +36,7 @@ class MockUrlPipe implements PipeTransform {
 class MockRoutingService {}
 class MockProductService {}
 
-@Directive({
-  selector: '[cxOutlet]',
-  standalone: false,
-})
+@Directive({ selector: '[cxOutlet]' })
 class MockOutletDirective implements Partial<OutletDirective> {
   @Input() cxOutlet: string;
 }
@@ -50,7 +44,7 @@ class MockOutletDirective implements Partial<OutletDirective> {
 @Component({
   selector: 'cx-media',
   template: '<img>',
-  standalone: false,
+  imports: [I18nTestingModule, OutletModule, LcpContextDirectiveModule],
 })
 class MockMediaComponent {
   @Input() container: any;
@@ -86,8 +80,10 @@ describe('ProductCarouselItemComponent in product-carousel', () => {
     mockLcpPresence$ = new BehaviorSubject<LcpPresence>(LcpPresence.NO_LCP);
 
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule, OutletModule, LcpContextDirectiveModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
+        OutletModule,
+        LcpContextDirectiveModule,
         ProductCarouselItemComponent,
         MockUrlPipe,
         MockOutletDirective,

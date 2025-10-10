@@ -106,10 +106,7 @@ class MockActiveCartService implements Partial<ActiveCartFacade> {
   getDeliveryEntries = createSpy().and.returnValue(of(mockEntries));
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform(): any {}
 }
@@ -117,7 +114,7 @@ class MockUrlPipe implements PipeTransform {
 @Component({
   selector: 'cx-card',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, IconTestingModule, OutletModule],
 })
 class MockCardComponent {
   @Input()
@@ -136,8 +133,10 @@ describe('CheckoutReviewShippingComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [I18nTestingModule, IconTestingModule, OutletModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
+        IconTestingModule,
+        OutletModule,
         CheckoutReviewShippingComponent,
         MockUrlPipe,
         MockCardComponent,

@@ -40,8 +40,12 @@ describe('ToggleLinkCellComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ToggleLinkCellComponent],
-      imports: [UrlTestingModule, IconModule, I18nTestingModule],
+      imports: [
+        UrlTestingModule,
+        IconModule,
+        I18nTestingModule,
+        ToggleLinkCellComponent,
+      ],
       providers: [
         {
           provide: OutletContextData,

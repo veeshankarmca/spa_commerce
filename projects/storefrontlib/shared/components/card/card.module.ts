@@ -24,8 +24,8 @@ import { GenericLinkModule } from '../generic-link';
     KeyboardFocusModule,
     FeaturesConfigModule,
     GenericLinkModule,
+    CardComponent,
   ],
-  declarations: [CardComponent],
   exports: [CardComponent],
 })
 export class CardModule {}

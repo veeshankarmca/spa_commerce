@@ -23,12 +23,14 @@ import {
 } from '@spartacus/core';
 import { filter, map, take } from 'rxjs/operators';
 import { Observable } from 'rxjs';
+import { NgFor, AsyncPipe } from '@angular/common';
+import { TranslatePipe } from '@spartacus/core';
 
 @Component({
   selector: 'cx-product-variant-size-selector',
   templateUrl: './product-variant-size-selector.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [NgFor, AsyncPipe, TranslatePipe],
 })
 export class ProductVariantSizeSelectorComponent {
   protected translationService = inject(TranslationService);

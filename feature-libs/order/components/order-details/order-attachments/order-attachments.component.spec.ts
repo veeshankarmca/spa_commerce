@@ -24,8 +24,7 @@ describe('OrderAttachmentsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule],
-      declarations: [OrderAttachmentsComponent],
+      imports: [I18nTestingModule, OrderAttachmentsComponent],
       providers: [
         {
           provide: LaunchDialogService,

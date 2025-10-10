@@ -33,8 +33,8 @@ import { OpfB2bCheckoutPlaceOrderComponent } from './opf-b2b-checkout-place-orde
     FormRequiredAsterisksComponent,
     FormRequiredLegendComponent,
     CheckoutPlaceOrderModule,
+    OpfB2bCheckoutPlaceOrderComponent,
   ],
-  declarations: [OpfB2bCheckoutPlaceOrderComponent],
   exports: [OpfB2bCheckoutPlaceOrderComponent],
 })
 export class OpfB2bCheckoutPlaceOrderModule {}

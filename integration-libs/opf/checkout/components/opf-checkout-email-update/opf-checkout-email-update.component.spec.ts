@@ -14,10 +14,7 @@ import {
 import { of } from 'rxjs';
 import { OpfCheckoutEmailUpdateComponent } from './opf-checkout-email-update.component';
 
-@Pipe({
-  name: 'cxTranslate',
-  standalone: false,
-})
+@Pipe({ name: 'cxTranslate' })
 class MockTranslatePipe implements PipeTransform {
   transform(): any {}
 }
@@ -25,7 +22,6 @@ class MockTranslatePipe implements PipeTransform {
 @Component({
   selector: 'cx-form-errors',
   template: '',
-  standalone: false,
 })
 class MockFormErrorsComponent {
   @Input() control: UntypedFormControl;
@@ -62,7 +58,7 @@ describe('OpfCheckoutEmailUpdateComponent', () => {
     ]);
 
     await TestBed.configureTestingModule({
-      declarations: [
+      imports: [
         OpfCheckoutEmailUpdateComponent,
         MockTranslatePipe,
         MockFormErrorsComponent,

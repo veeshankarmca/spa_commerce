@@ -114,8 +114,8 @@ describe('QuoteLinksComponent', () => {
         I18nTestingModule,
         UrlTestingModule,
         RouterModule.forRoot(mockRoutes),
+        QuoteLinksComponent,
       ],
-      declarations: [QuoteLinksComponent],
       providers: [
         {
           provide: QuoteFacade,

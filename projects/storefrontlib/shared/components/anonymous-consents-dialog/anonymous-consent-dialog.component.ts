@@ -28,11 +28,30 @@ import { distinctUntilChanged, take, tap } from 'rxjs/operators';
 import { ICON_TYPE } from '../../../cms-components/misc/icon/index';
 import { FocusConfig } from '../../../layout/a11y/keyboard-focus/index';
 import { LaunchDialogService } from '../../../layout/launch-dialog/services/launch-dialog.service';
+import { FocusDirective } from '../../../layout/a11y/keyboard-focus/focus.directive';
+import { NgIf, NgFor, AsyncPipe } from '@angular/common';
+import { SpinnerComponent } from '../spinner/spinner.component';
+import { IconComponent } from '../../../cms-components/misc/icon/icon.component';
+import { FeatureDirective } from '@spartacus/core';
+import { MessageComponent } from '../../../cms-components/misc/message/message.component';
+import { ConsentManagementFormComponent } from '../../../cms-components/myaccount/consent-management/components/consent-form/consent-management-form.component';
+import { TranslatePipe } from '@spartacus/core';
 
 @Component({
   selector: 'cx-anonymous-consent-dialog',
   templateUrl: './anonymous-consent-dialog.component.html',
-  standalone: false,
+  imports: [
+    FocusDirective,
+    NgIf,
+    SpinnerComponent,
+    IconComponent,
+    FeatureDirective,
+    MessageComponent,
+    NgFor,
+    ConsentManagementFormComponent,
+    AsyncPipe,
+    TranslatePipe,
+  ],
 })
 export class AnonymousConsentDialogComponent implements OnInit, OnDestroy {
   private subscriptions = new Subscription();

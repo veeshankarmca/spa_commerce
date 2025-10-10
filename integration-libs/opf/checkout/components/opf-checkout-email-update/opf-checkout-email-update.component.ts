@@ -9,6 +9,8 @@ import {
   UntypedFormControl,
   UntypedFormGroup,
   Validators,
+  FormsModule,
+  ReactiveFormsModule,
 } from '@angular/forms';
 import {
   ActiveCartFacade,
@@ -22,11 +24,20 @@ import {
 } from '@spartacus/core';
 import { CustomFormValidators } from '@spartacus/storefront';
 import { combineLatest, switchMap, take, tap } from 'rxjs';
+import { NgTemplateOutlet } from '@angular/common';
+import { FormErrorsComponent } from '@spartacus/storefront';
+import { TranslatePipe } from '@spartacus/core';
 
 @Component({
   selector: 'cx-opf-checkout-email-update',
   templateUrl: './opf-checkout-email-update.component.html',
-  standalone: false,
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    NgTemplateOutlet,
+    FormErrorsComponent,
+    TranslatePipe,
+  ],
 })
 export class OpfCheckoutEmailUpdateComponent {
   protected cartGuestUserFacade = inject(CartGuestUserFacade);

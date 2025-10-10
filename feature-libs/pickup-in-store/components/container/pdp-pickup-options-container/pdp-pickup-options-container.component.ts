@@ -41,6 +41,8 @@ import {
   take,
   tap,
 } from 'rxjs/operators';
+import { PickupOptionsComponent } from '../../presentational';
+import { AsyncPipe } from '@angular/common';
 
 /** Custom type guard to ensure we have a product a defined code */
 function isProductWithCode(
@@ -55,7 +57,7 @@ function isProductWithCode(
 @Component({
   selector: 'cx-cart-pickup-options-container',
   templateUrl: 'pdp-pickup-options-container.component.html',
-  standalone: false,
+  imports: [PickupOptionsComponent, AsyncPipe],
 })
 export class PdpPickupOptionsContainerComponent implements OnInit, OnDestroy {
   @Output() intendedPickupChange = new EventEmitter<

@@ -39,8 +39,11 @@ describe('AnonymousConsentOpenDialogComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule],
-      declarations: [AnonymousConsentOpenDialogComponent, MockFeatureDirective],
+      imports: [
+        I18nTestingModule,
+        AnonymousConsentOpenDialogComponent,
+        MockFeatureDirective,
+      ],
       providers: [
         {
           provide: AnonymousConsentsService,

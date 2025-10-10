@@ -9,10 +9,7 @@ import {
 } from '@spartacus/core';
 import { AmendOrderActionsComponent } from './amend-order-actions.component';
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform(): any {}
 }
@@ -32,8 +29,12 @@ describe('AmendOrderActionsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule, StoreModule.forRoot({})],
-      declarations: [MockUrlPipe, AmendOrderActionsComponent],
+      imports: [
+        I18nTestingModule,
+        StoreModule.forRoot({}),
+        MockUrlPipe,
+        AmendOrderActionsComponent,
+      ],
       providers: [
         {
           provide: RoutingConfigService,

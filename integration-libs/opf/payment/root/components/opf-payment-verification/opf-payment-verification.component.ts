@@ -18,11 +18,12 @@ import { Observable, Subscription } from 'rxjs';
 import { concatMap } from 'rxjs/operators';
 
 import { OpfPaymentVerificationService } from './opf-payment-verification.service';
+import { SpinnerComponent } from '@spartacus/storefront';
 
 @Component({
   selector: 'cx-opf-verify-payment',
   templateUrl: './opf-payment-verification.component.html',
-  standalone: false,
+  imports: [SpinnerComponent],
 })
 export class OpfPaymentVerificationComponent implements OnInit, OnDestroy {
   protected route = inject(ActivatedRoute);

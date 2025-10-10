@@ -29,7 +29,7 @@ const form = new FormGroup({
 @Component({
   selector: 'cx-icon',
   template: '',
-  standalone: false,
+  imports: [ReactiveFormsModule, I18nTestingModule, FormErrorsModule],
 })
 class MockCxIconComponent {
   @Input() type: ICON_TYPE;
@@ -59,13 +59,15 @@ describe('ClaimDialogComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [
+      imports: [
+        ReactiveFormsModule,
+        I18nTestingModule,
+        FormErrorsModule,
         ClaimDialogComponent,
         MockCxIconComponent,
         FocusDirective,
         MockFeatureDirective,
       ],
-      imports: [ReactiveFormsModule, I18nTestingModule, FormErrorsModule],
       providers: [
         { provide: LaunchDialogService, useClass: MockLaunchDialogService },
         { provide: CustomerCouponService, useValue: couponService },

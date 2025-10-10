@@ -5,7 +5,6 @@ import { StoreFinderComponent } from './store-finder.component';
 @Component({
   selector: 'cx-store-finder-header',
   template: '',
-  standalone: false,
 })
 class MockStoreFinderHeaderComponent {}
 
@@ -15,7 +14,7 @@ describe('StoreFinderComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [StoreFinderComponent, MockStoreFinderHeaderComponent],
+      imports: [StoreFinderComponent, MockStoreFinderHeaderComponent],
     }).compileComponents();
   }));
 

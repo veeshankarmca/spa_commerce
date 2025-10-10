@@ -19,8 +19,8 @@ import { OpfCheckoutReviewCardComponent } from './opf-checkout-review-card.compo
     CardModule,
     IconModule,
     UrlModule,
+    OpfCheckoutReviewCardComponent,
   ],
-  declarations: [OpfCheckoutReviewCardComponent],
   exports: [OpfCheckoutReviewCardComponent],
 })
 export class OpfCheckoutReviewCardModule {}

@@ -34,8 +34,8 @@ import { UnitLevelOrderHistoryComponent } from './unit-level-order-history.compo
     UnitLevelOrderHistoryFilterModule,
     BtnLikeLinkModule,
     FeaturesConfigModule,
+    UnitLevelOrderHistoryComponent,
   ],
-  declarations: [UnitLevelOrderHistoryComponent],
   exports: [UnitLevelOrderHistoryComponent],
   providers: [
     provideDefaultConfig({

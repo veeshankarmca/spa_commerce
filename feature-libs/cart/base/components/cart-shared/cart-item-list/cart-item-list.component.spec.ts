@@ -87,7 +87,7 @@ const mockUserId = 'test-user';
 @Component({
   template: '',
   selector: '[cx-cart-item-list-row], cx-cart-item-list-row',
-  standalone: false,
+  imports: [ReactiveFormsModule, PromotionsModule, I18nTestingModule],
 })
 class MockCartItemComponent {
   @Input() item;
@@ -130,8 +130,13 @@ describe('CartItemListComponent', () => {
 
   function configureTestingModule(): TestBed {
     return TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, PromotionsModule, I18nTestingModule],
-      declarations: [CartItemListComponent, MockCartItemComponent],
+      imports: [
+        ReactiveFormsModule,
+        PromotionsModule,
+        I18nTestingModule,
+        CartItemListComponent,
+        MockCartItemComponent,
+      ],
       providers: [
         { provide: ActiveCartFacade, useClass: MockActiveCartService },
         { provide: SelectiveCartFacade, useValue: mockSelectiveCartService },

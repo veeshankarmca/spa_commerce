@@ -69,7 +69,7 @@ const mockOrder: Order = {
 @Component({
   selector: 'cx-consignment-tracking',
   template: '',
-  standalone: false,
+  imports: [CardModule, I18nTestingModule, OutletModule],
 })
 class MockConsignmentTrackingComponent {
   @Input() consignment: Consignment;
@@ -83,7 +83,13 @@ describe('OrderConsignedEntriesComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [CardModule, I18nTestingModule, OutletModule],
+      imports: [
+        CardModule,
+        I18nTestingModule,
+        OutletModule,
+        OrderConsignedEntriesComponent,
+        MockConsignmentTrackingComponent,
+      ],
       providers: [
         {
           provide: FeaturesConfig,
@@ -91,10 +97,6 @@ describe('OrderConsignedEntriesComponent', () => {
             features: { level: '1.4', consignmentTracking: true },
           },
         },
-      ],
-      declarations: [
-        OrderConsignedEntriesComponent,
-        MockConsignmentTrackingComponent,
       ],
     }).compileComponents();
   }));

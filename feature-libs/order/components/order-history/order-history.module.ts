@@ -58,8 +58,9 @@ const moduleComponents = [
     SpinnerModule,
     MediaModule,
     BtnLikeLinkModule,
+    OrderHistoryComponent,
+    ...moduleComponents,
   ],
-  declarations: [OrderHistoryComponent, ...moduleComponents],
   exports: [OrderHistoryComponent, ...moduleComponents],
   providers: [
     provideDefaultConfig(<CmsConfig>{

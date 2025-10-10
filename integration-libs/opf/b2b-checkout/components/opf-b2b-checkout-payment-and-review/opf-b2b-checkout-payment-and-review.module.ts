@@ -53,6 +53,7 @@ import {
     OpfCheckoutPaymentWrapperModule,
     OpfCheckoutReviewCardModule,
     OpfCheckoutReviewCartDetailsModule,
+    OpfB2bCheckoutPaymentAndReviewComponent,
   ],
   providers: [
     provideDefaultConfig(<CmsConfig>{
@@ -64,7 +65,6 @@ import {
       },
     }),
   ],
-  declarations: [OpfB2bCheckoutPaymentAndReviewComponent],
   exports: [OpfB2bCheckoutPaymentAndReviewComponent],
 })
 export class OpfB2bCheckoutPaymentAndReviewModule {}

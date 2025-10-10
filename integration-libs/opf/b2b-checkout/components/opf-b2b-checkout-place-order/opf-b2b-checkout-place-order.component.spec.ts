@@ -71,8 +71,12 @@ describe('OpfB2bCheckoutPlaceOrderComponent', () => {
       getActive: () => of('en'),
     };
     TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, I18nTestingModule, AtMessageModule],
-      declarations: [OpfB2bCheckoutPlaceOrderComponent],
+      imports: [
+        ReactiveFormsModule,
+        I18nTestingModule,
+        AtMessageModule,
+        OpfB2bCheckoutPlaceOrderComponent,
+      ],
       providers: [
         {
           provide: CheckoutPlaceOrderComponent,

@@ -55,8 +55,12 @@ describe('StoreFinderDisplayListComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       schemas: [NO_ERRORS_SCHEMA],
-      declarations: [StoreFinderListComponent, StoreFinderMapComponent],
-      imports: [SpinnerModule, I18nTestingModule],
+      imports: [
+        SpinnerModule,
+        I18nTestingModule,
+        StoreFinderListComponent,
+        StoreFinderMapComponent,
+      ],
       providers: [
         {
           provide: GoogleMapRendererService,

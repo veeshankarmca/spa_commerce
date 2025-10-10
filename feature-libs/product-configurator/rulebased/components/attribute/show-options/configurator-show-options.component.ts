@@ -9,11 +9,12 @@ import { delay, take, distinctUntilChanged, filter } from 'rxjs/operators';
 import { ConfiguratorCommonsService } from '../../../core/facade/configurator-commons.service';
 import { ConfiguratorAttributeCompositionContext } from '../composition/configurator-attribute-composition.model';
 import { ConfiguratorStorefrontUtilsService } from '../../service/configurator-storefront-utils.service';
+import { TranslatePipe } from '@spartacus/core';
 
 @Component({
   selector: 'cx-configurator-show-options',
   templateUrl: './configurator-show-options.component.html',
-  standalone: false,
+  imports: [TranslatePipe],
 })
 export class ConfiguratorShowOptionsComponent {
   protected configuratorCommonsService = inject(ConfiguratorCommonsService);

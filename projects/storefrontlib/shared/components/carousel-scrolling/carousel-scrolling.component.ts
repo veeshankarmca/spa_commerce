@@ -19,6 +19,10 @@ import { LoggerService } from '@spartacus/core';
 import { Observable } from 'rxjs';
 import { ICON_TYPE } from '../../../cms-components/misc/icon/icon.model';
 import { disableTabbingForTick } from '../../../layout/a11y';
+import { NgIf, NgFor, NgTemplateOutlet, AsyncPipe } from '@angular/common';
+import { HorizontalScrollingPositionDirective } from '../../directives/horizontal-scrolling-position/horizontal-scrolling-position.directive';
+import { IconComponent } from '../../../cms-components/misc/icon/icon.component';
+import { TranslatePipe } from '@spartacus/core';
 
 /**
  * Context passed to the `template` for each carousel item.
@@ -51,7 +55,15 @@ enum KeyboardEventKeys {
   selector: 'cx-carousel-scrolling',
   templateUrl: './carousel-scrolling.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [
+    NgIf,
+    HorizontalScrollingPositionDirective,
+    IconComponent,
+    NgFor,
+    NgTemplateOutlet,
+    AsyncPipe,
+    TranslatePipe,
+  ],
 })
 export class CarouselScrollingComponent<Item = any> implements OnInit {
   protected logger = inject(LoggerService);

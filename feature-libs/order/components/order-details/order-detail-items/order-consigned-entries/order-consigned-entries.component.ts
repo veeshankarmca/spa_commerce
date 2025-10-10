@@ -13,11 +13,30 @@ import {
 import { TranslationService } from '@spartacus/core';
 import { Consignment, Order, OrderOutlets } from '@spartacus/order/root';
 import { map } from 'rxjs';
+import { NgFor, NgIf, AsyncPipe, TitleCasePipe } from '@angular/common';
+import { OutletDirective } from '@spartacus/storefront';
+import { FeatureDirective } from '@spartacus/core';
+import { ConsignmentTrackingComponent } from '../consignment-tracking/consignment-tracking.component';
+import { AbstractOrderContextDirective } from '@spartacus/cart/base/components';
+import { CxDatePipe } from '@spartacus/core';
+import { AddToCartComponent } from '@spartacus/cart/base/components/add-to-cart';
 
 @Component({
   selector: 'cx-order-consigned-entries',
   templateUrl: './order-consigned-entries.component.html',
-  standalone: false,
+  imports: [
+    NgFor,
+    OutletDirective,
+    NgIf,
+    FeatureDirective,
+    ConsignmentTrackingComponent,
+    AbstractOrderContextDirective,
+    AddToCartComponent,
+    AsyncPipe,
+    TitleCasePipe,
+    CxDatePipe,
+    CxDatePipe,
+  ],
 })
 export class OrderConsignedEntriesComponent {
   @Input() consignments: Consignment[];

@@ -35,7 +35,7 @@ import { MyCouponsComponentService } from './my-coupons.component.service';
       (click)="notificationChange()"
     />
   `,
-  standalone: false,
+  imports: [I18nTestingModule, SpinnerModule],
 })
 class MockedCouponCardComponent {
   @Input()
@@ -61,7 +61,7 @@ class MockedCouponCardComponent {
 @Component({
   selector: 'cx-icon',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, SpinnerModule],
 })
 class MockCxIconComponent {
   @Input() type: ICON_TYPE;
@@ -128,7 +128,7 @@ const sortLabels = {
 @Component({
   template: '',
   selector: 'cx-pagination',
-  standalone: false,
+  imports: [I18nTestingModule, SpinnerModule],
 })
 class MockPaginationComponent {
   @Input() pagination;
@@ -138,7 +138,7 @@ class MockPaginationComponent {
 @Component({
   template: '',
   selector: 'cx-sorting',
-  standalone: false,
+  imports: [I18nTestingModule, SpinnerModule],
 })
 class MockSortingComponent {
   @Input() sortOptions;
@@ -180,8 +180,9 @@ describe('MyCouponsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule, SpinnerModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
+        SpinnerModule,
         MyCouponsComponent,
         MockedCouponCardComponent,
         MockCxIconComponent,

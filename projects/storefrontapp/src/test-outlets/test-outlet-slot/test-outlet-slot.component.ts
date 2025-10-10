@@ -5,11 +5,14 @@
  */
 
 import { Component } from '@angular/core';
+import { PageLayoutComponent } from '@spartacus/storefront';
+import { OutletRefDirective } from '@spartacus/storefront';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'cx-test-outlet-slot',
   templateUrl: './test-outlet-slot.component.html',
-  standalone: false,
+  imports: [PageLayoutComponent, OutletRefDirective, AsyncPipe],
 })
 export class TestOutletSlotComponent {
   testSlot1 = 'Section2A';

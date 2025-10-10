@@ -11,12 +11,20 @@ import {
   OnInit,
 } from '@angular/core';
 import { CheckoutPlaceOrderComponent } from '@spartacus/checkout/base/components';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { AtMessageDirective } from '@spartacus/storefront';
+import { TranslatePipe } from '@spartacus/core';
 
 @Component({
   selector: 'cx-opf-b2b-checkout-place-order',
   templateUrl: './opf-b2b-checkout-place-order.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    AtMessageDirective,
+    TranslatePipe,
+  ],
 })
 export class OpfB2bCheckoutPlaceOrderComponent
   extends CheckoutPlaceOrderComponent

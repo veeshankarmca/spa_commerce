@@ -96,8 +96,7 @@ describe('ProductVariantSizeSelectorComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ProductVariantSizeSelectorComponent],
-      imports: [I18nTestingModule],
+      imports: [I18nTestingModule, ProductVariantSizeSelectorComponent],
       providers: [
         { provide: TranslationService, useClass: MockTranslationService },
         { provide: RoutingService, useClass: MockRoutingService },

@@ -25,6 +25,7 @@ import { ConfiguratorShowOptionsModule } from '../show-options/configurator-show
     NgSelectModule,
     ConfiguratorShowMoreModule,
     ConfiguratorShowOptionsModule,
+    ConfiguratorAttributeHeaderComponent,
   ],
   providers: [
     provideDefaultConfig(<ConfiguratorAttributeCompositionConfig>{
@@ -35,7 +36,6 @@ import { ConfiguratorShowOptionsModule } from '../show-options/configurator-show
       },
     }),
   ],
-  declarations: [ConfiguratorAttributeHeaderComponent],
   exports: [ConfiguratorAttributeHeaderComponent],
 })
 export class ConfiguratorAttributeHeaderModule {}

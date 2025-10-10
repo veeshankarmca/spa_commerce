@@ -18,7 +18,7 @@ import createSpy = jasmine.createSpy;
 @Component({
   template: '',
   selector: 'cx-amend-order-actions',
-  standalone: false,
+  imports: [CommonModule, I18nTestingModule, ReactiveFormsModule],
 })
 class MockAmendOrderActionComponent {
   @Input() orderCode: string;
@@ -30,7 +30,7 @@ class MockAmendOrderActionComponent {
 @Component({
   template: '',
   selector: 'cx-amend-order-items',
-  standalone: false,
+  imports: [CommonModule, I18nTestingModule, ReactiveFormsModule],
 })
 class MockCancelOrReturnItemsComponent {
   @Input() entries: OrderEntry[];
@@ -69,14 +69,16 @@ describe('CancelOrderConfirmationComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [CommonModule, I18nTestingModule, ReactiveFormsModule],
-      providers: [
-        { provide: OrderAmendService, useClass: MockOrderAmendService },
-      ],
-      declarations: [
+      imports: [
+        CommonModule,
+        I18nTestingModule,
+        ReactiveFormsModule,
         CancelOrderConfirmationComponent,
         MockAmendOrderActionComponent,
         MockCancelOrReturnItemsComponent,
+      ],
+      providers: [
+        { provide: OrderAmendService, useClass: MockOrderAmendService },
       ],
     }).compileComponents();
   }));

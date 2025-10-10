@@ -40,7 +40,6 @@ const testText = 'test text';
 @Component({
   selector: 'cx-test',
   template: ` <div id="debugEl1">${testText}</div> `,
-  standalone: false,
 })
 class TestComponent {
   constructor(
@@ -50,7 +49,7 @@ class TestComponent {
 }
 
 @NgModule({
-  declarations: [TestComponent],
+  imports: [TestComponent],
   exports: [TestComponent],
 })
 class TestModule {}

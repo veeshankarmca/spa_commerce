@@ -23,12 +23,33 @@ import {
   paymentMethodCard,
 } from '@spartacus/order/root';
 import { OrderOverviewComponentService } from './order-overview-component.service';
+import { NgIf, NgTemplateOutlet, AsyncPipe } from '@angular/common';
+import { CardComponent } from '@spartacus/storefront';
+import { OutletDirective } from '@spartacus/storefront';
+import { OrderDetailBillingComponent } from '../order-detail-billing/order-detail-billing.component';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@spartacus/core';
+import { CxDatePipe } from '@spartacus/core';
+import { UrlPipe } from '@spartacus/core';
 
 @Component({
   selector: 'cx-order-overview',
   templateUrl: './order-overview.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [
+    NgIf,
+    CardComponent,
+    OutletDirective,
+    NgTemplateOutlet,
+    OrderDetailBillingComponent,
+    RouterLink,
+    AsyncPipe,
+    TranslatePipe,
+    CxDatePipe,
+    UrlPipe,
+
+    CxDatePipe,
+  ],
 })
 export class OrderOverviewComponent {
   protected orderOverviewComponentService = inject(

@@ -77,7 +77,7 @@ class MockActivatedRoute {
 @Component({
   template: '',
   selector: 'cx-sorting',
-  standalone: false,
+  imports: [I18nTestingModule, UrlTestingModule, PaginationTestingModule],
 })
 class MockSortingComponent {
   @Input() sortOptions;
@@ -111,8 +111,13 @@ describe('OrderApprovalListComponent?', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule, UrlTestingModule, PaginationTestingModule],
-      declarations: [OrderApprovalListComponent, MockSortingComponent],
+      imports: [
+        I18nTestingModule,
+        UrlTestingModule,
+        PaginationTestingModule,
+        OrderApprovalListComponent,
+        MockSortingComponent,
+      ],
       providers: [
         { provide: ActivatedRoute, useValue: new MockActivatedRoute({}) },
         { provide: RoutingService, useClass: MockRoutingService },

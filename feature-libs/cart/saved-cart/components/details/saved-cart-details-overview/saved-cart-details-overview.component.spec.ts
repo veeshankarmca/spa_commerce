@@ -55,8 +55,12 @@ describe('SavedCartDetailsOverviewComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule, IconTestingModule, CardModule],
-      declarations: [SavedCartDetailsOverviewComponent],
+      imports: [
+        I18nTestingModule,
+        IconTestingModule,
+        CardModule,
+        SavedCartDetailsOverviewComponent,
+      ],
       providers: [
         {
           provide: SavedCartDetailsService,

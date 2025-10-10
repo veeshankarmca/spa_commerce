@@ -86,7 +86,7 @@ describe('OpfCheckoutPaymentWrapperComponent', () => {
     );
 
     TestBed.configureTestingModule({
-      declarations: [OpfCheckoutPaymentWrapperComponent],
+      imports: [OpfCheckoutPaymentWrapperComponent],
       providers: [
         { provide: OpfCheckoutPaymentWrapperService, useValue: mockService },
         {

@@ -40,10 +40,7 @@ class Service {
   }
 }
 
-@Pipe({
-  name: 'cxTranslate',
-  standalone: false,
-})
+@Pipe({ name: 'cxTranslate' })
 class MockTranslatePipe implements PipeTransform {
   transform(): any {}
 }
@@ -55,7 +52,7 @@ describe('OpfCheckoutBillingAddressFormComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [OpfCheckoutBillingAddressFormComponent, MockTranslatePipe],
+      imports: [OpfCheckoutBillingAddressFormComponent, MockTranslatePipe],
       providers: [
         {
           provide: OpfCheckoutBillingAddressFormService,

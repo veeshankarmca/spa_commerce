@@ -5,16 +5,12 @@ import { OpfCheckoutTermsAndConditionsAlertComponent } from './opf-checkout-term
 @Component({
   selector: 'cx-icon',
   template: '<ng-content></ng-content>',
-  standalone: false,
 })
 class MockIconComponent {
   @Input() type: string;
 }
 
-@Pipe({
-  name: 'cxTranslate',
-  standalone: false,
-})
+@Pipe({ name: 'cxTranslate' })
 class MockTranslatePipe implements PipeTransform {
   transform(): any {}
 }
@@ -27,7 +23,7 @@ describe('OpfCheckoutTermsAndConditionsAlertComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [
+      imports: [
         OpfCheckoutTermsAndConditionsAlertComponent,
         MockIconComponent,
         MockTranslatePipe,

@@ -17,7 +17,6 @@ class TestComponent {}
 @Component({
   selector: 'cx-root-app',
   template: '',
-  standalone: false,
 })
 class MockRootComponent {}
 
@@ -57,6 +56,7 @@ describe('InlineRootRenderStrategy', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
+      imports: [MockRootComponent],
       providers: [
         InlineRootRenderStrategy,
         {
@@ -64,7 +64,6 @@ describe('InlineRootRenderStrategy', () => {
           useClass: MockComponentFactoryResolver,
         },
       ],
-      declarations: [MockRootComponent],
     }).compileComponents();
 
     appRef = TestBed.inject(ApplicationRef);

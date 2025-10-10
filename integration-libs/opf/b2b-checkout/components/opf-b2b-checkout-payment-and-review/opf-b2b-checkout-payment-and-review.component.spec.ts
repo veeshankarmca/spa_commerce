@@ -34,10 +34,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { StoreModule } from '@ngrx/store';
 import { Component, Input } from '@angular/core';
 
-@Pipe({
-  name: 'cxTranslate',
-  standalone: false,
-})
+@Pipe({ name: 'cxTranslate' })
 class MockTranslatePipe implements PipeTransform {
   transform(): any {}
 }
@@ -45,7 +42,7 @@ class MockTranslatePipe implements PipeTransform {
 @Component({
   selector: 'cx-opf-checkout-payments',
   template: '',
-  standalone: false,
+  imports: [ReactiveFormsModule, I18nTestingModule],
 })
 class MockOpfCheckoutPaymentsComponent {
   @Input() onlyPaymentWrapperMode: boolean;
@@ -115,8 +112,6 @@ describe('OpfB2bCheckoutPaymentAndReviewComponent', () => {
         ReactiveFormsModule,
         I18nTestingModule,
         StoreModule.forRoot({}),
-      ],
-      declarations: [
         OpfB2bCheckoutPaymentAndReviewComponent,
         MockTranslatePipe,
         MockOpfCheckoutPaymentsComponent,

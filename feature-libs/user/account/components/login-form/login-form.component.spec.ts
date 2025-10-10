@@ -26,10 +26,7 @@ class MockLoginFormComponentService
   login = createSpy().and.stub();
   handleCustomLoginError = createSpy().and.stub();
 }
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform() {}
 }
@@ -47,8 +44,10 @@ describe('LoginFormComponent', () => {
         I18nTestingModule,
         FormErrorsModule,
         SpinnerModule,
+        LoginFormComponent,
+        MockUrlPipe,
+        MockFeatureDirective,
       ],
-      declarations: [LoginFormComponent, MockUrlPipe, MockFeatureDirective],
       providers: [
         {
           provide: LoginFormComponentService,

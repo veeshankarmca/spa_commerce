@@ -38,6 +38,8 @@ import { CustomerTicketingCloseComponentService } from './customer-ticketing-clo
     SpinnerModule,
     FeaturesConfigModule,
     FormRequiredAsterisksComponent,
+    CustomerTicketingCloseComponent,
+    CustomerTicketingCloseDialogComponent,
   ],
   providers: [
     CustomerTicketingCloseComponentService,
@@ -49,10 +51,6 @@ import { CustomerTicketingCloseComponentService } from './customer-ticketing-clo
         },
       },
     }),
-  ],
-  declarations: [
-    CustomerTicketingCloseComponent,
-    CustomerTicketingCloseDialogComponent,
   ],
   exports: [
     CustomerTicketingCloseComponent,

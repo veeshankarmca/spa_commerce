@@ -56,8 +56,6 @@ import { FormRequiredAsterisksComponent } from '../../../shared/components/form/
     ]),
     KeyboardFocusModule,
     FeaturesConfigModule,
-  ],
-  declarations: [
     MyCouponsComponent,
     CouponCardComponent,
     CouponDialogComponent,

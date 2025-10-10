@@ -27,6 +27,7 @@ import { OpfB2bCheckoutCostCenterModule } from '../opf-b2b-checkout-cost-center'
     I18nModule,
     FeaturesConfigModule,
     OpfB2bCheckoutCostCenterModule,
+    OpfB2bCheckoutDeliveryAddressComponent,
   ],
   providers: [
     provideDefaultConfig(<CmsConfig>{
@@ -37,7 +38,6 @@ import { OpfB2bCheckoutCostCenterModule } from '../opf-b2b-checkout-cost-center'
       },
     }),
   ],
-  declarations: [OpfB2bCheckoutDeliveryAddressComponent],
   exports: [OpfB2bCheckoutDeliveryAddressComponent],
 })
 export class OpfB2bCheckoutDeliveryAddressModule {}

@@ -35,10 +35,7 @@ import { of } from 'rxjs';
 import { OpfB2bCheckoutPaymentTypeComponent } from './opf-b2b-checkout-payment-type.component';
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({
-  name: 'cxTranslate',
-  standalone: false,
-})
+@Pipe({ name: 'cxTranslate' })
 class MockTranslatePipe implements PipeTransform {
   transform(): any {}
 }
@@ -90,8 +87,12 @@ describe('OpfB2bCheckoutPaymentTypeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, I18nTestingModule],
-      declarations: [OpfB2bCheckoutPaymentTypeComponent, MockTranslatePipe],
+      imports: [
+        ReactiveFormsModule,
+        I18nTestingModule,
+        OpfB2bCheckoutPaymentTypeComponent,
+        MockTranslatePipe,
+      ],
       providers: [
         { provide: ActiveCartFacade, useClass: MockActiveCartFacade },
         {

@@ -103,7 +103,12 @@ const mockScheduledAt = '2024-06-27T09:30:00-04:00';
 @Component({
   selector: 'cx-card',
   template: '',
-  standalone: false,
+  imports: [
+    I18nTestingModule,
+    PromotionsModule,
+    IconTestingModule,
+    OutletModule,
+  ],
 })
 class MockCardComponent {
   @Input()
@@ -239,10 +244,7 @@ class MockCheckoutServiceSchedulePickerService
   }
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform(): any {}
 }
@@ -258,8 +260,6 @@ describe('ServiceCheckoutReviewSubmitComponent', () => {
         PromotionsModule,
         IconTestingModule,
         OutletModule,
-      ],
-      declarations: [
         ServiceCheckoutReviewSubmitComponent,
         MockCardComponent,
         MockUrlPipe,

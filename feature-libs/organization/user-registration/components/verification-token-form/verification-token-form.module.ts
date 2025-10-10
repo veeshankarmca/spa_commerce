@@ -45,6 +45,7 @@ import { VerificationTokenFacade } from '@spartacus/user/account/root';
     SpinnerModule,
     FeaturesConfigModule,
     FormRequiredAsterisksComponent,
+    RegisterVerificationTokenFormComponent,
   ],
   providers: [
     provideDefaultConfig(<CmsConfig>{
@@ -68,6 +69,5 @@ import { VerificationTokenFacade } from '@spartacus/user/account/root';
       },
     }),
   ],
-  declarations: [RegisterVerificationTokenFormComponent],
 })
 export class RegisterVerificationTokenFormModule {}

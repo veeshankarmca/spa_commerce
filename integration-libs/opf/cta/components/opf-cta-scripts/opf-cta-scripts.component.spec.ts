@@ -19,7 +19,6 @@ const ctaElementSelector = 'cx-opf-cta-element';
 @Component({
   selector: 'cx-opf-cta-element',
   template: '',
-  standalone: false,
 })
 export class MockOpfCtaElementComponent {
   @Input() ctaScriptHtml: string;
@@ -28,7 +27,6 @@ export class MockOpfCtaElementComponent {
 @Component({
   selector: 'cx-spinner',
   template: '',
-  standalone: false,
 })
 class MockSpinnerComponent {}
 
@@ -47,7 +45,7 @@ describe('OpfCtaScriptsComponent', () => {
     ]);
 
     TestBed.configureTestingModule({
-      declarations: [
+      imports: [
         OpfCtaScriptsComponent,
         MockOpfCtaElementComponent,
         MockSpinnerComponent,

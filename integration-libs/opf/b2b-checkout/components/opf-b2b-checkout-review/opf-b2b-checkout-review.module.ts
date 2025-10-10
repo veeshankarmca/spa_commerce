@@ -40,8 +40,8 @@ import { OpfB2bCheckoutPlaceOrderModule } from '../opf-b2b-checkout-place-order/
     OpfCheckoutReviewCartDetailsModule,
     OpfB2bCheckoutPlaceOrderModule,
     CheckoutPlaceOrderModule,
+    OpfB2bCheckoutReviewComponent,
   ],
-  declarations: [OpfB2bCheckoutReviewComponent],
   exports: [OpfB2bCheckoutReviewComponent],
   providers: [
     provideDefaultConfig(<CmsConfig>{

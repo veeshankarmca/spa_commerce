@@ -146,7 +146,6 @@ describe('VisualPickingProductListComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [VisualPickingProductListComponent],
       imports: [
         CommonModule,
         StoreModule.forRoot({}),
@@ -165,6 +164,7 @@ describe('VisualPickingProductListComponent', () => {
         UrlModule,
         I18nTestingModule,
         CompactAddToCartModule,
+        VisualPickingProductListComponent,
       ],
       providers: [
         Actions,

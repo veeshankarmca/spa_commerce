@@ -23,7 +23,7 @@ class MockOrderAmendService {
 @Component({
   template: '',
   selector: 'cx-amend-order-items',
-  standalone: false,
+  imports: [FormErrorsModule],
 })
 class MockCancelOrReturnItemsComponent {
   @Input() entries: OrderEntry[];
@@ -32,7 +32,7 @@ class MockCancelOrReturnItemsComponent {
 @Component({
   template: '',
   selector: 'cx-amend-order-actions',
-  standalone: false,
+  imports: [FormErrorsModule],
 })
 class MockAmendOrderActionComponent {
   @Input() orderCode: string;
@@ -47,14 +47,14 @@ describe('CancelOrderComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [FormErrorsModule],
-      providers: [
-        { provide: OrderAmendService, useClass: MockOrderAmendService },
-      ],
-      declarations: [
+      imports: [
+        FormErrorsModule,
         CancelOrderComponent,
         MockAmendOrderActionComponent,
         MockCancelOrReturnItemsComponent,
+      ],
+      providers: [
+        { provide: OrderAmendService, useClass: MockOrderAmendService },
       ],
     }).compileComponents();
   }));

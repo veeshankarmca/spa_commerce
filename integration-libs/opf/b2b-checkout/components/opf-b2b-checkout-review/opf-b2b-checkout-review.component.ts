@@ -10,7 +10,12 @@ import {
   inject,
   OnInit,
 } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  Validators,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { Cart, PaymentType } from '@spartacus/cart/base/root';
 import {
   CheckoutCostCenterFacade,
@@ -25,13 +30,36 @@ import {
 } from '@spartacus/opf/base/root';
 import { OPF_EXPLICIT_TERMS_AND_CONDITIONS_COMPONENT } from '@spartacus/opf/checkout/root';
 import { Card } from '@spartacus/storefront';
+import { NgIf, NgClass, AsyncPipe } from '@angular/common';
+import { OpfCheckoutReviewCardComponent } from '@spartacus/opf/checkout/components';
+import { OpfCheckoutTermsAndConditionsAlertComponent } from '@spartacus/opf/checkout/components';
+import { RouterLink } from '@angular/router';
+import { OpfCheckoutPaymentsComponent } from '@spartacus/opf/checkout/components';
+import { OpfCheckoutReviewCartDetailsComponent } from '@spartacus/opf/checkout/components';
+import { OpfB2bCheckoutPlaceOrderComponent } from '../opf-b2b-checkout-place-order/opf-b2b-checkout-place-order.component';
+import { TranslatePipe } from '@spartacus/core';
+import { UrlPipe } from '@spartacus/core';
 import { combineLatest, filter, map, Observable } from 'rxjs';
 
 @Component({
   selector: 'cx-opf-b2b-checkout-review',
   templateUrl: './opf-b2b-checkout-review.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [
+    NgIf,
+    OpfCheckoutReviewCardComponent,
+    OpfCheckoutTermsAndConditionsAlertComponent,
+    NgClass,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterLink,
+    OpfCheckoutPaymentsComponent,
+    OpfCheckoutReviewCartDetailsComponent,
+    OpfB2bCheckoutPlaceOrderComponent,
+    AsyncPipe,
+    TranslatePipe,
+    UrlPipe,
+  ],
 })
 export class OpfB2bCheckoutReviewComponent
   extends CheckoutReviewSubmitComponent

@@ -32,10 +32,7 @@ class ActivatedRouteMock {
   constructor(public snapshot: any) {}
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform() {}
 }
@@ -68,8 +65,12 @@ describe('OrderReturnRequestListComponent', () => {
   let el: DebugElement;
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [ListNavigationModule, I18nTestingModule],
-      declarations: [OrderReturnRequestListComponent, MockUrlPipe],
+      imports: [
+        ListNavigationModule,
+        I18nTestingModule,
+        OrderReturnRequestListComponent,
+        MockUrlPipe,
+      ],
       providers: [
         {
           provide: ActivatedRoute,

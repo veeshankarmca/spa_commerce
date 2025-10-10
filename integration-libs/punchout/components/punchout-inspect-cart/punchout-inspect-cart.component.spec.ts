@@ -53,8 +53,7 @@ describe('PunchoutInspectCartComponent', () => {
     mockPunchoutUiRestrictionService = new MockPunchoutUiRestrictionService();
 
     await TestBed.configureTestingModule({
-      declarations: [PunchoutInspectCartComponent],
-      imports: [],
+      imports: [PunchoutInspectCartComponent],
       providers: [
         { provide: ActiveCartFacade, useValue: mockActiveCartFacade },
         { provide: AuthService, useValue: mockAuthService },

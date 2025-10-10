@@ -11,8 +11,7 @@ describe('DateRangeCellComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [DateRangeCellComponent],
-      imports: [UrlTestingModule, I18nTestingModule],
+      imports: [UrlTestingModule, I18nTestingModule, DateRangeCellComponent],
       providers: [
         {
           provide: OutletContextData,

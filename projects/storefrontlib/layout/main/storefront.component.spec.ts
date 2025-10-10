@@ -11,28 +11,24 @@ import { StorefrontComponent } from './storefront.component';
 @Component({
   selector: 'cx-header',
   template: '',
-  standalone: false,
 })
 class MockHeaderComponent {}
 
 @Component({
   selector: 'cx-global-message',
   template: '',
-  standalone: false,
 })
 class MockGlobalMessageComponent {}
 
 @Component({
   selector: 'cx-page-slot',
   template: '',
-  standalone: false,
 })
 class DynamicSlotComponent {}
 
 @Component({
   selector: 'cx-footer',
   template: '',
-  standalone: false,
 })
 class MockFooterComponent {}
 
@@ -45,14 +41,12 @@ class MockRoutingService {
 @Component({
   selector: 'cx-schema',
   template: '',
-  standalone: false,
 })
 class MockSchemaComponent {}
 
 @Component({
   selector: 'cx-page-layout',
   template: '',
-  standalone: false,
 })
 class MockPageLayoutComponent {}
 
@@ -61,10 +55,7 @@ class MockHamburgerMenuService {
   isExpanded = of(false);
 }
 
-@Directive({
-  selector: '[cxOutlet]',
-  standalone: false,
-})
+@Directive({ selector: '[cxOutlet]' })
 class MockOutletDirective implements Partial<OutletDirective> {
   @Input() cxOutlet: string;
 }
@@ -91,7 +82,7 @@ describe('StorefrontComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [
+      imports: [
         StorefrontComponent,
         MockHeaderComponent,
         MockGlobalMessageComponent,

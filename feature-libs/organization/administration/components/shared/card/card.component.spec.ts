@@ -37,15 +37,16 @@ describe('CardComponent', () => {
         I18nTestingModule,
         MessageTestingModule,
         PopoverModule,
+        CardComponent,
+        ViewComponent,
+        MockFeatureDirective,
       ],
-      declarations: [CardComponent, ViewComponent, MockFeatureDirective],
       providers: [
         {
           provide: ItemService,
           useClass: MockItemService,
         },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-
         SplitViewService,
       ],
     }).compileComponents();

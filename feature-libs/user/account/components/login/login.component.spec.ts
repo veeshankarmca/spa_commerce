@@ -42,7 +42,6 @@ class MockUserAccountFacade {
 
 @Component({
   selector: 'cx-page-slot',
-  standalone: false,
   template: `
     <cx-navigation-ui>
       <nav>
@@ -54,16 +53,14 @@ class MockUserAccountFacade {
       </nav>
     </cx-navigation-ui>
   `,
+  imports: [I18nTestingModule],
 })
 class MockDynamicSlotComponent {
   @Input()
   position: string;
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform(): void {}
 }
@@ -78,8 +75,12 @@ describe('LoginComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule],
-      declarations: [LoginComponent, MockDynamicSlotComponent, MockUrlPipe],
+      imports: [
+        I18nTestingModule,
+        LoginComponent,
+        MockDynamicSlotComponent,
+        MockUrlPipe,
+      ],
       providers: [
         {
           provide: ActivatedRoute,

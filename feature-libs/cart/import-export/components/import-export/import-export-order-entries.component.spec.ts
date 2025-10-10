@@ -51,7 +51,7 @@ class MockContextService implements Partial<ContextService> {
 @Component({
   selector: 'cx-import-order-entries',
   template: '',
-  standalone: false,
+  imports: [PageComponentModule],
 })
 export class MockImportOrderEntriesComponent {
   @ViewChild('open') element: ElementRef;
@@ -63,7 +63,7 @@ export class MockImportOrderEntriesComponent {
 @Component({
   selector: 'cx-export-order-entries',
   template: '',
-  standalone: false,
+  imports: [PageComponentModule],
 })
 export class MockExportOrderEntriesComponent {
   @Input()
@@ -76,13 +76,13 @@ describe('ImportExportComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [PageComponentModule],
-      providers: [{ provide: ContextService, useClass: MockContextService }],
-      declarations: [
+      imports: [
+        PageComponentModule,
         ImportExportOrderEntriesComponent,
         MockExportOrderEntriesComponent,
         MockImportOrderEntriesComponent,
       ],
+      providers: [{ provide: ContextService, useClass: MockContextService }],
     }).compileComponents();
   });
 

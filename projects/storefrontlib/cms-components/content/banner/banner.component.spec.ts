@@ -74,7 +74,7 @@ class MockSemanticPathService {
 @Component({
   selector: 'cx-media',
   template: '',
-  standalone: false,
+  imports: [FeaturesConfigModule, LcpContextDirectiveModule],
 })
 class MockMediaComponent {
   @Input() container: any;
@@ -92,8 +92,9 @@ describe('BannerComponent', () => {
     mockLcpPresence$ = new BehaviorSubject<LcpPresence>(LcpPresence.NO_LCP);
 
     TestBed.configureTestingModule({
-      imports: [FeaturesConfigModule, LcpContextDirectiveModule],
-      declarations: [
+      imports: [
+        FeaturesConfigModule,
+        LcpContextDirectiveModule,
         BannerComponent,
         MockMediaComponent,
         GenericLinkComponent,

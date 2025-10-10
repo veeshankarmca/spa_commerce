@@ -22,7 +22,7 @@ describe('PunchoutCloseSessionComponent', () => {
     );
 
     await TestBed.configureTestingModule({
-      declarations: [PunchoutCloseSessionComponent],
+      imports: [PunchoutCloseSessionComponent],
       providers: [
         { provide: PunchoutFacade, useValue: mockPunchoutFacade },
         {

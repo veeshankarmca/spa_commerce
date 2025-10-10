@@ -35,7 +35,6 @@ import { OpfCheckoutReviewCardModule } from '../opf-checkout-review-card/opf-che
 import { OpfCheckoutReviewCartDetailsModule } from '../opf-checkout-review-cart-details/opf-checkout-review-cart-details.module';
 
 @NgModule({
-  declarations: [OpfCheckoutPaymentAndReviewComponent],
   imports: [
     CommonModule,
     I18nModule,
@@ -53,6 +52,7 @@ import { OpfCheckoutReviewCartDetailsModule } from '../opf-checkout-review-cart-
     OpfCheckoutPaymentWrapperModule,
     OpfCheckoutReviewCardModule,
     OpfCheckoutReviewCartDetailsModule,
+    OpfCheckoutPaymentAndReviewComponent,
   ],
   providers: [
     provideDefaultConfig(<CmsConfig>{

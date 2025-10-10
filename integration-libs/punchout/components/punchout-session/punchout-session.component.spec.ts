@@ -41,7 +41,7 @@ describe('PunchoutSessionComponent', () => {
       'remove',
     ]);
     TestBed.configureTestingModule({
-      declarations: [PunchoutSessionComponent],
+      imports: [PunchoutSessionComponent],
       providers: [
         { provide: ActivatedRoute, useClass: mockActivatedRoute },
         { provide: PunchoutFacade, useValue: punchoutFacadeMock },

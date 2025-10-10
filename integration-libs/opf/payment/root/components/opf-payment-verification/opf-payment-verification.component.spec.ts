@@ -15,7 +15,6 @@ import { OpfPaymentVerificationService } from './opf-payment-verification.servic
 @Component({
   selector: 'cx-spinner',
   template: '',
-  standalone: false,
 })
 class MockSpinnerComponent {}
 
@@ -43,7 +42,7 @@ describe('OpfPaymentVerificationComponent', () => {
     );
 
     TestBed.configureTestingModule({
-      declarations: [OpfPaymentVerificationComponent, MockSpinnerComponent],
+      imports: [OpfPaymentVerificationComponent, MockSpinnerComponent],
       providers: [
         { provide: ActivatedRoute, useValue: routeMock },
         {

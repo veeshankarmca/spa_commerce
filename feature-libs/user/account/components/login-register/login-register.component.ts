@@ -7,11 +7,13 @@
 import { Component, OnInit, Optional, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { RoutingService } from '@spartacus/core';
+import { NgClass } from '@angular/common';
+import { TranslatePipe } from '@spartacus/core';
 
 @Component({
   selector: 'cx-login-register',
   templateUrl: './login-register.component.html',
-  standalone: false,
+  imports: [NgClass, TranslatePipe],
 })
 export class LoginRegisterComponent implements OnInit {
   loginAsGuest = false;

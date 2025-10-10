@@ -11,7 +11,6 @@ import { ProvideLcpPresenceDirective } from './provide-lcp-presence.directive';
     <div [cxProvideLcpPresence]="lcpPresence">
       <cx-child></cx-child>
     </div>`,
-  standalone: false,
 })
 class TestHostComponent {
   lcpPresence: LcpPresence = LcpPresence.HAS_LCP;
@@ -23,7 +22,6 @@ class TestHostComponent {
     <div class="lcpPresence">
       {{ lcpPresence$ | async }}
     </div>`,
-  standalone: false,
 })
 class ChildComponent {
   lcpPresence$ = inject(LCP_PRESENCE);
@@ -34,11 +32,7 @@ describe('ProvideLcpContextDirective', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [
-        TestHostComponent,
-        ChildComponent,
-        ProvideLcpPresenceDirective,
-      ],
+      imports: [TestHostComponent, ChildComponent, ProvideLcpPresenceDirective],
       providers: [],
     });
     fixture = TestBed.createComponent(TestHostComponent);

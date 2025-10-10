@@ -20,19 +20,13 @@ import {
   Directive,
 } from '@angular/core';
 
-@Directive({
-  selector: '[cxOutlet]',
-  standalone: false,
-})
+@Directive({ selector: '[cxOutlet]' })
 class MockOutletDirective {
   @Input() cxOutlet: string;
   @Input() cxOutletContext: any;
 }
 
-@Pipe({
-  name: 'cxTranslate',
-  standalone: false,
-})
+@Pipe({ name: 'cxTranslate' })
 class MockTranslatePipe implements PipeTransform {
   transform(): any {}
 }
@@ -40,7 +34,6 @@ class MockTranslatePipe implements PipeTransform {
 @Component({
   selector: 'cx-cart-item-list',
   template: '',
-  standalone: false,
 })
 class MockCartItemListComponent {
   @Input() items: OrderEntry[];
@@ -51,7 +44,6 @@ class MockCartItemListComponent {
 @Component({
   selector: 'cx-order-summary',
   template: '',
-  standalone: false,
 })
 class MockOrderSummaryComponent {
   @Input() cart: Cart;
@@ -60,7 +52,6 @@ class MockOrderSummaryComponent {
 @Component({
   selector: 'cx-applied-coupons',
   template: '',
-  standalone: false,
 })
 class MockAppliedCouponsComponent {
   @Input() cart: Cart;
@@ -70,7 +61,6 @@ class MockAppliedCouponsComponent {
 @Component({
   selector: 'cx-promotions',
   template: '',
-  standalone: false,
 })
 class MockPromotionsComponent {
   @Input() promotions: any[];
@@ -120,7 +110,7 @@ describe('OpfCheckoutReviewCartDetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
+      imports: [
         OpfCheckoutReviewCartDetailsComponent,
         MockCartItemListComponent,
         MockOrderSummaryComponent,

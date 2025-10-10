@@ -34,8 +34,12 @@ describe('ThemeSwitcherComponent', () => {
     );
 
     await TestBed.configureTestingModule({
-      imports: [I18nTestingModule, IconModule, CommonModule],
-      declarations: [SiteThemeSwitcherComponent],
+      imports: [
+        I18nTestingModule,
+        IconModule,
+        CommonModule,
+        SiteThemeSwitcherComponent,
+      ],
       providers: [
         {
           provide: SiteThemeSwitcherComponentService,

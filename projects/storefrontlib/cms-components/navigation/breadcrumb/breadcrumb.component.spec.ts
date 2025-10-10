@@ -20,8 +20,7 @@ describe('BreadcrumbComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule],
-      declarations: [BreadcrumbComponent, MockFeatureDirective],
+      imports: [I18nTestingModule, BreadcrumbComponent, MockFeatureDirective],
       providers: [
         { provide: PageMetaService, useClass: MockPageMetaService },
         {

@@ -38,8 +38,8 @@ import { OpfB2bCheckoutPaymentTypeComponent } from './opf-b2b-checkout-payment-t
         },
       },
     }),
+    OpfB2bCheckoutPaymentTypeComponent,
   ],
-  declarations: [OpfB2bCheckoutPaymentTypeComponent],
   exports: [OpfB2bCheckoutPaymentTypeComponent],
 })
 export class OpfB2bCheckoutPaymentTypeModule {}

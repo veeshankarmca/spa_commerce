@@ -26,12 +26,28 @@ import {
   OrderConfig,
   OrderAttachmentsFacade,
 } from '@spartacus/order/root';
+import { FocusDirective } from '@spartacus/storefront';
+import { NgIf, NgFor, NgClass, AsyncPipe } from '@angular/common';
+import { IconComponent } from '@spartacus/storefront';
+import { MessageComponent } from '@spartacus/storefront';
+import { SpinnerComponent } from '@spartacus/storefront';
+import { TranslatePipe } from '@spartacus/core';
 
 @Component({
   selector: 'cx-order-attachments-dialog',
   templateUrl: './order-attachments-dialog.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [
+    FocusDirective,
+    NgIf,
+    IconComponent,
+    NgFor,
+    MessageComponent,
+    NgClass,
+    SpinnerComponent,
+    AsyncPipe,
+    TranslatePipe,
+  ],
 })
 export class OrderAttachmentsDialogComponent {
   protected config = inject(OrderConfig);

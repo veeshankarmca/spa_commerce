@@ -134,7 +134,12 @@ function checkConfigurationOverviewObs(
 @Component({
   selector: 'cx-configurator-price',
   template: '',
-  standalone: false,
+  imports: [
+    I18nTestingModule,
+    ReactiveFormsModule,
+    NgSelectModule,
+    FeaturesConfigModule,
+  ],
 })
 class MockConfiguratorPriceComponent {
   @Input() formula: ConfiguratorPriceComponentOptions;
@@ -148,8 +153,6 @@ describe('ConfigurationOverviewFormComponent', () => {
         ReactiveFormsModule,
         NgSelectModule,
         FeaturesConfigModule,
-      ],
-      declarations: [
         ConfiguratorOverviewFormComponent,
         ConfiguratorOverviewAttributeComponent,
         MockConfiguratorPriceComponent,

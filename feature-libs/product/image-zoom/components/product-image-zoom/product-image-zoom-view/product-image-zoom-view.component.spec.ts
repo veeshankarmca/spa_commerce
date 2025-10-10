@@ -92,7 +92,7 @@ class MockBreakpointService {
 @Component({
   selector: 'cx-media',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, FeaturesConfigModule],
 })
 class MockMediaComponent {
   @Input() container;
@@ -101,7 +101,7 @@ class MockMediaComponent {
 @Component({
   selector: 'cx-product-thumbnails',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, FeaturesConfigModule],
 })
 class MockProductThumbnailsComponent {
   @Input() thumbs$;
@@ -110,7 +110,7 @@ class MockProductThumbnailsComponent {
 @Component({
   selector: 'cx-icon',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, FeaturesConfigModule],
 })
 class MockIconComponent {
   @Input() type;
@@ -119,7 +119,7 @@ class MockIconComponent {
 @Component({
   selector: 'cx-product-image-zoom-thumbnails',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, FeaturesConfigModule],
 })
 export class MockProductImageZoomThumbnailsComponent {
   @Output() productImage = new EventEmitter<{ image: any; index: number }>();
@@ -140,8 +140,9 @@ describe('ProductImageZoomViewComponent', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule, FeaturesConfigModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
+        FeaturesConfigModule,
         ProductImageZoomViewComponent,
         MockIconComponent,
         MockMediaComponent,

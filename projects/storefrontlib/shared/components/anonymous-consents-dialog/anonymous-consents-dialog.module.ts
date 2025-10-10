@@ -24,8 +24,8 @@ import { AnonymousConsentDialogComponent } from './anonymous-consent-dialog.comp
     KeyboardFocusModule,
     FeaturesConfigModule,
     MessageComponentModule,
+    AnonymousConsentDialogComponent,
   ],
-  declarations: [AnonymousConsentDialogComponent],
   exports: [AnonymousConsentDialogComponent],
 })
 export class AnonymousConsentsDialogModule {}

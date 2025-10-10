@@ -32,7 +32,6 @@ import createSpy = jasmine.createSpy;
       ></ng-container>
     </ng-container>
   `,
-  standalone: false,
 })
 class MockCarouselComponent {
   @Input() title: string;
@@ -49,17 +48,13 @@ class MockCarouselComponent {
   selector: '[cxAttributes]',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
   inputs: ['cxAttributes', 'cxAttributesNamePrefix'],
-  standalone: false,
 })
 class MockAttributesDirective {
   @Input() cxAttributes: { [attribute: string]: any };
   @Input() cxAttributesNamePrefix: string;
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform(): any {}
 }
@@ -67,7 +62,6 @@ class MockUrlPipe implements PipeTransform {
 @Component({
   selector: 'cx-media',
   template: '',
-  standalone: false,
 })
 class MockMediaComponent {
   @Input() container: any;
@@ -170,7 +164,7 @@ describe('MerchandisingCarouselComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [
+      imports: [
         MerchandisingCarouselComponent,
         MockCarouselComponent,
         MockAttributesDirective,

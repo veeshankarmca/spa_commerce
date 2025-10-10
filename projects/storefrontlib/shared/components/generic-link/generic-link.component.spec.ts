@@ -18,7 +18,7 @@ describe('GenericLinkComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [GenericLinkComponent],
+      imports: [GenericLinkComponent],
     }).compileComponents();
   });
 

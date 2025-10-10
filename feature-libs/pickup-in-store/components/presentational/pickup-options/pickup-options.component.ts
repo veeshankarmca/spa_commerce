@@ -20,12 +20,21 @@ import {
   TemplateRef,
   ViewChild,
 } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { FeatureConfigService, useFeatureStyles } from '@spartacus/core';
 import { PickupOption } from '@spartacus/pickup-in-store/root';
 import { Tab, TAB_MODE, TabComponent, TabConfig } from '@spartacus/storefront';
 import { Subscription, take } from 'rxjs';
 import { PickupOptionsTabs } from './pickup-options.model';
+import { FeatureDirective } from '@spartacus/core';
+import { NgIf } from '@angular/common';
+import { TabComponent as TabComponent_1 } from '@spartacus/storefront';
+import { TranslatePipe } from '@spartacus/core';
 
 /**
  * The presentational component of a pair of radio buttons for pickup options for a product.
@@ -33,8 +42,15 @@ import { PickupOptionsTabs } from './pickup-options.model';
 @Component({
   selector: 'cx-pickup-options',
   templateUrl: './pickup-options.component.html',
-  standalone: false,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    FeatureDirective,
+    FormsModule,
+    ReactiveFormsModule,
+    NgIf,
+    TabComponent_1,
+    TranslatePipe,
+  ],
 })
 export class PickupOptionsComponent
   implements OnChanges, AfterViewInit, OnDestroy

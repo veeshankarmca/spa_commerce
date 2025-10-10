@@ -25,7 +25,7 @@ const createKeyboardEvent = (key: string) =>
 @Component({
   selector: 'cx-icon',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class MockCxIconComponent {
   @Input() type: ICON_TYPE;
@@ -33,7 +33,6 @@ class MockCxIconComponent {
 
 @Directive({
   selector: '[cxHorizontalScrollingPosition]',
-  standalone: false,
   exportAs: 'cxHorizontalScrollingPosition',
 })
 class MockHorizontalScrollingPositionDirective
@@ -61,7 +60,7 @@ class MockHorizontalScrollingPositionDirective
       itemIndex:
       <span class="child-itemIndex">{{ itemIndex }}</span>
     </div>`,
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class TestChildComponent implements OnDestroy {
   @Input() item: any;
@@ -90,7 +89,7 @@ class TestChildComponent implements OnDestroy {
       ></cx-test-child>
     </ng-template>
   `,
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class TestParentComponent {
   mockTitle: string | undefined = 'Test Carousel Title';
@@ -122,7 +121,7 @@ class TestParentComponent {
       ></cx-test-child>
     </ng-template>
   `,
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class TestParentWithCxFocusableCarouselItemComponent {
   mockTitle: string | undefined = 'Test Carousel With cxFocusableCarouselItem';
@@ -152,7 +151,7 @@ class TestParentWithCxFocusableCarouselItemComponent {
       ></cx-test-child>
     </ng-template>
   `,
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class TestParentWithoutTrackByComponent {
   mockTitle: string | undefined = 'Test Carousel Without TrackBy';
@@ -175,7 +174,7 @@ class TestParentWithoutTrackByComponent {
       [trackByFn]="carouselTrackByFn"
     ></cx-carousel-scrolling>
   `,
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class TestParentWithoutChildTemplateComponent {
   mockTitle = 'Test Carousel Without Child Template';
@@ -192,8 +191,8 @@ describe('CarouselScrollingComponent', () => {
     beforeEach(waitForAsync(() => {
       TestChildComponent.destroyedCount = 0;
       TestBed.configureTestingModule({
-        imports: [I18nTestingModule],
-        declarations: [
+        imports: [
+          I18nTestingModule,
           CarouselScrollingComponent,
           MockHorizontalScrollingPositionDirective,
           MockCxIconComponent,
@@ -585,8 +584,8 @@ describe('CarouselScrollingComponent', () => {
 
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [I18nTestingModule],
-        declarations: [
+        imports: [
+          I18nTestingModule,
           CarouselScrollingComponent,
           MockHorizontalScrollingPositionDirective,
           MockCxIconComponent,
@@ -714,8 +713,8 @@ describe('CarouselScrollingComponent', () => {
 
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [I18nTestingModule],
-        declarations: [
+        imports: [
+          I18nTestingModule,
           CarouselScrollingComponent,
           MockHorizontalScrollingPositionDirective,
           MockCxIconComponent,
@@ -746,8 +745,8 @@ describe('CarouselScrollingComponent', () => {
 
     beforeEach(waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [I18nTestingModule],
-        declarations: [
+        imports: [
+          I18nTestingModule,
           CarouselScrollingComponent,
           MockHorizontalScrollingPositionDirective,
           MockCxIconComponent,

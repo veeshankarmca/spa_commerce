@@ -63,7 +63,7 @@ class MockComponentService {
 @Component({
   selector: 'cx-address-form',
   template: '',
-  standalone: false,
+  imports: [SpinnerModule, I18nTestingModule, CardModule],
 })
 class MockAddressFormComponent {
   @Input()
@@ -99,18 +99,20 @@ describe('AddressBookComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [SpinnerModule, I18nTestingModule, CardModule],
+      imports: [
+        SpinnerModule,
+        I18nTestingModule,
+        CardModule,
+        AddressBookComponent,
+        MockAddressFormComponent,
+        MockFeatureDirective,
+      ],
       providers: [
         {
           provide: AddressBookComponentService,
           useClass: MockComponentService,
         },
         { provide: GlobalMessageService, useClass: MockGlobalMessageService },
-      ],
-      declarations: [
-        AddressBookComponent,
-        MockAddressFormComponent,
-        MockFeatureDirective,
       ],
     }).compileComponents();
   }));

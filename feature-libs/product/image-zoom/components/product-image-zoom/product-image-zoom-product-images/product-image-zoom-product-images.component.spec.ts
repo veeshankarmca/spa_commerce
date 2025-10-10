@@ -79,7 +79,7 @@ class MockCurrentProductService {
 @Component({
   selector: 'cx-media',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, LcpContextDirectiveModule, FeaturesConfigModule],
 })
 class MockMediaComponent {
   @Input() container: any;
@@ -96,7 +96,7 @@ class MockMediaComponent {
       ></ng-container>
     </ng-container>
   `,
-  standalone: false,
+  imports: [I18nTestingModule, LcpContextDirectiveModule, FeaturesConfigModule],
 })
 class MockCarouselComponent {
   @Input() items: any;
@@ -115,7 +115,7 @@ class MockCarouselComponent {
       ></ng-container>
     </ng-container>
   `,
-  standalone: false,
+  imports: [I18nTestingModule, LcpContextDirectiveModule, FeaturesConfigModule],
 })
 class MockCarouselScrollingComponent {
   @Input() items: any;
@@ -127,7 +127,7 @@ class MockCarouselScrollingComponent {
 @Component({
   selector: 'cx-product-image-zoom-trigger',
   template: ``,
-  standalone: false,
+  imports: [I18nTestingModule, LcpContextDirectiveModule, FeaturesConfigModule],
 })
 class MockProductImageZoomTriggerComponent {
   @Input() expandImage: any;
@@ -169,8 +169,6 @@ describe('ProductImageZoomProductImagesComponent', () => {
         I18nTestingModule,
         LcpContextDirectiveModule,
         FeaturesConfigModule,
-      ],
-      declarations: [
         ProductImageZoomProductImagesComponent,
         MockMediaComponent,
         MockCarouselComponent,

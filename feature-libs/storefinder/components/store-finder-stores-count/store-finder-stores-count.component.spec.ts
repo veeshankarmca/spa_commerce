@@ -34,8 +34,12 @@ describe('StoreFinderStoresCountComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [SpinnerModule, I18nTestingModule],
-      declarations: [StoreFinderStoresCountComponent, MockFeatureDirective],
+      imports: [
+        SpinnerModule,
+        I18nTestingModule,
+        StoreFinderStoresCountComponent,
+        MockFeatureDirective,
+      ],
       providers: [
         {
           provide: StoreFinderService,

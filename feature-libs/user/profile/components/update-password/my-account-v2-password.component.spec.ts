@@ -24,7 +24,13 @@ import createSpy = jasmine.createSpy;
 @Component({
   selector: 'cx-spinner',
   template: '',
-  standalone: false,
+  imports: [
+    ReactiveFormsModule,
+    I18nTestingModule,
+    FormErrorsModule,
+    UrlTestingModule,
+    PasswordVisibilityToggleModule,
+  ],
 })
 class MockCxSpinnerComponent {}
 
@@ -57,8 +63,9 @@ describe('MyAccountV2PasswordComponent', () => {
         FormErrorsModule,
         UrlTestingModule,
         PasswordVisibilityToggleModule,
+        MyAccountV2PasswordComponent,
+        MockCxSpinnerComponent,
       ],
-      declarations: [MyAccountV2PasswordComponent, MockCxSpinnerComponent],
       providers: [
         {
           provide: UpdatePasswordComponentService,

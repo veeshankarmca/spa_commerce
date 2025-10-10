@@ -7,7 +7,6 @@ import { HorizontalScrollingPositionDirective } from './horizontal-scrolling-pos
 
 @Component({
   selector: 'cx-test-component',
-  standalone: false,
   template: `
     <ng-container
       cxHorizontalScrollingPosition
@@ -49,7 +48,7 @@ describe('HorizontalScrollingPositionDirective', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [HorizontalScrollingPositionDirective, TestComponent],
+      imports: [HorizontalScrollingPositionDirective, TestComponent],
       providers: [
         {
           provide: WindowRef,

@@ -32,7 +32,7 @@ import { ProductGridItemComponent } from './product-grid-item.component';
 @Component({
   selector: 'cx-add-to-cart',
   template: '<button>add to cart</button>',
-  standalone: false,
+  imports: [I18nTestingModule, OutletModule, LcpContextDirectiveModule],
 })
 class MockAddToCartComponent {
   @Input() product;
@@ -42,7 +42,7 @@ class MockAddToCartComponent {
 @Component({
   selector: 'cx-star-rating',
   template: '*****',
-  standalone: false,
+  imports: [I18nTestingModule, OutletModule, LcpContextDirectiveModule],
 })
 class MockStarRatingComponent {
   @Input() rating;
@@ -53,7 +53,7 @@ class MockStarRatingComponent {
 @Component({
   selector: 'cx-media',
   template: 'mock picture component',
-  standalone: false,
+  imports: [I18nTestingModule, OutletModule, LcpContextDirectiveModule],
 })
 class MockMediaComponent {
   @Input() container;
@@ -64,16 +64,13 @@ class MockMediaComponent {
 @Component({
   selector: 'cx-icon',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, OutletModule, LcpContextDirectiveModule],
 })
 class MockCxIconComponent {
   @Input() type;
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform() {}
 }
@@ -81,10 +78,7 @@ class MockUrlPipe implements PipeTransform {
 class MockRoutingService {}
 class MockProductService {}
 
-@Directive({
-  selector: '[cxOutlet]',
-  standalone: false,
-})
+@Directive({ selector: '[cxOutlet]' })
 class MockOutletDirective implements Partial<OutletDirective> {
   @Input() cxOutlet: string;
 }
@@ -114,8 +108,10 @@ describe('ProductGridItemComponent in product-list', () => {
     mockLcpPresence$ = new BehaviorSubject<LcpPresence>(LcpPresence.NO_LCP);
 
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule, OutletModule, LcpContextDirectiveModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
+        OutletModule,
+        LcpContextDirectiveModule,
         ProductGridItemComponent,
         MockMediaComponent,
         MockAddToCartComponent,

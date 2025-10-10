@@ -107,10 +107,7 @@ class MockUserRegistrationFormService
   }
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform() {}
 }
@@ -127,8 +124,6 @@ describe('UserRegistrationOTPFormComponent', () => {
         I18nTestingModule,
         NgSelectModule,
         FormErrorsModule,
-      ],
-      declarations: [
         UserRegistrationOTPFormComponent,
         MockUrlPipe,
         NgSelectA11yDirective,

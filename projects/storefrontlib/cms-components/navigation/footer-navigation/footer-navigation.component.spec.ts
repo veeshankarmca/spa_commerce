@@ -17,7 +17,7 @@ import createSpy = jasmine.createSpy;
 @Component({
   selector: 'cx-navigation-ui',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class MockNavigationUIComponent {
   @Input() flyout = true;
@@ -34,7 +34,7 @@ const mockAnonymousConsentsConfig = {
 @Component({
   selector: 'cx-generic-link',
   template: '<ng-content></ng-content>',
-  standalone: false,
+  imports: [I18nTestingModule],
 })
 class MockGenericLinkComponent {
   @Input() url: string | any[];
@@ -73,8 +73,8 @@ describe('FooterNavigationComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
         FooterNavigationComponent,
         NavigationComponent,
         MockNavigationUIComponent,

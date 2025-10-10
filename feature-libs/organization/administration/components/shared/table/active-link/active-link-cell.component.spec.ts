@@ -24,8 +24,7 @@ describe('ActiveLinkCellComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [ActiveLinkCellComponent],
-      imports: [UrlTestingModule],
+      imports: [UrlTestingModule, ActiveLinkCellComponent],
       providers: [
         {
           provide: OutletContextData,

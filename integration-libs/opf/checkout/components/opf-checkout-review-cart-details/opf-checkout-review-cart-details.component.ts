@@ -10,12 +10,15 @@ import {
   CartOutlets,
   Cart,
 } from '@spartacus/cart/base/root';
+import { PromotionsComponent } from '@spartacus/storefront';
+import { OutletDirective } from '@spartacus/storefront';
+import { TranslatePipe } from '@spartacus/core';
 
 @Component({
   selector: 'cx-opf-checkout-review-cart-details',
   templateUrl: './opf-checkout-review-cart-details.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [PromotionsComponent, OutletDirective, TranslatePipe],
 })
 export class OpfCheckoutReviewCartDetailsComponent {
   @Input() cart: Cart | null;

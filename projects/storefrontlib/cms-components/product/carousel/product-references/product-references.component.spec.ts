@@ -31,7 +31,7 @@ import { ProductReferencesComponent } from './product-references.component';
       ></ng-container>
     </ng-container>
   `,
-  standalone: false,
+  imports: [FeaturesConfigModule],
 })
 class MockCarouselComponent {
   @Input() title: string;
@@ -49,7 +49,7 @@ class MockCarouselComponent {
       ></ng-container>
     </ng-container>
   `,
-  standalone: false,
+  imports: [FeaturesConfigModule],
 })
 class MockCarouselScrollingComponent {
   @Input() title: string;
@@ -57,10 +57,7 @@ class MockCarouselScrollingComponent {
   @Input() items: any[];
 }
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform(): any {}
 }
@@ -68,7 +65,7 @@ class MockUrlPipe implements PipeTransform {
 @Component({
   selector: 'cx-media',
   template: '',
-  standalone: false,
+  imports: [FeaturesConfigModule],
 })
 class MockMediaComponent {
   @Input() container: any;
@@ -164,8 +161,8 @@ describe('ProductReferencesComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [FeaturesConfigModule],
-      declarations: [
+      imports: [
+        FeaturesConfigModule,
         ProductReferencesComponent,
         MockCarouselComponent,
         MockCarouselScrollingComponent,

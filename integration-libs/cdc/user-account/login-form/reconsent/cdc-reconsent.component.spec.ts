@@ -42,7 +42,7 @@ describe('CdcReconsentComponent', () => {
   let cdcConsentManagementComponentService: CdcConsentManagementComponentService;
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [],
+      imports: [CdcReconsentComponent],
       providers: [
         { provide: Subscription, useValue: MockSubscription },
         {
@@ -59,7 +59,6 @@ describe('CdcReconsentComponent', () => {
           useClass: MockCdcConsentManagementComponentService,
         },
       ],
-      declarations: [CdcReconsentComponent],
     });
     cdcReconsentService = TestBed.inject(CdcReconsentComponentService);
     cdcConsentManagementComponentService = TestBed.inject(

@@ -22,8 +22,7 @@ describe('MyAccountV2ConsentManagementFormComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule],
-      declarations: [MyAccountV2ConsentManagementFormComponent],
+      imports: [I18nTestingModule, MyAccountV2ConsentManagementFormComponent],
       providers: [
         {
           provide: FeatureConfigService,

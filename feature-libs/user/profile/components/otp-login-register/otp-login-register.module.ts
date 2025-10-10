@@ -46,6 +46,7 @@ import { RegisterComponentService } from '../register';
     SpinnerModule,
     FormErrorsModule,
     FormRequiredAsterisksComponent,
+    OneTimePasswordRegisterComponent,
   ],
   providers: [
     provideDefaultConfig(<CmsConfig>{
@@ -64,6 +65,5 @@ import { RegisterComponentService } from '../register';
       },
     }),
   ],
-  declarations: [OneTimePasswordRegisterComponent],
 })
 export class OneTimePasswordRegisterModule {}

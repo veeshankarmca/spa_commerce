@@ -30,10 +30,7 @@ import { Store, StoreModule } from '@ngrx/store';
 import { CheckoutModule } from '@spartacus/checkout/base';
 import createSpy = jasmine.createSpy;
 
-@Pipe({
-  name: 'cxTranslate',
-  standalone: false,
-})
+@Pipe({ name: 'cxTranslate' })
 class MockTranslatePipe implements PipeTransform {
   transform(): any {}
 }
@@ -126,7 +123,7 @@ const mockActivatedRoute = {
 @Component({
   selector: 'cx-address-form',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, CheckoutModule],
 })
 class MockAddressFormComponent {
   @Input() cancelBtnLabel: string;
@@ -138,14 +135,14 @@ class MockAddressFormComponent {
 @Component({
   selector: 'cx-spinner',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, CheckoutModule],
 })
 class MockSpinnerComponent {}
 
 @Component({
   selector: 'cx-card',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, CheckoutModule],
 })
 class MockCardComponent {
   @Input()
@@ -168,8 +165,10 @@ describe('OpfB2bCheckoutDeliveryAddressComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule, StoreModule.forRoot({}), CheckoutModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
+        StoreModule.forRoot({}),
+        CheckoutModule,
         OpfB2bCheckoutDeliveryAddressComponent,
         MockAddressFormComponent,
         MockCardComponent,

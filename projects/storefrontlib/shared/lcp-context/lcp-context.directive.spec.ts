@@ -28,7 +28,6 @@ class MockLcpPresenceMappingService {
       </div>
     </ng-container>
   `,
-  standalone: false,
 })
 class TestHostComponent {}
 
@@ -39,7 +38,7 @@ describe('LcpContextDirective', () => {
   beforeEach(() => {
     mockLcpPresence$ = new ReplaySubject<LcpPresence>();
     TestBed.configureTestingModule({
-      declarations: [TestHostComponent, LcpContextDirective],
+      imports: [TestHostComponent, LcpContextDirective],
       providers: [
         {
           provide: LCP_PRESENCE,

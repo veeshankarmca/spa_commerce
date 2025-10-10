@@ -50,14 +50,14 @@ const mockQuote: Quote = {
 @Component({
   selector: 'cx-quote-actions-link',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, CardModule],
 })
 export class MockQuoteActionsLinkComponent {}
 
 @Component({
   selector: 'cx-icon',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, CardModule],
 })
 class MockCxIconComponent {
   @Input() type: ICON_TYPE;
@@ -66,7 +66,7 @@ class MockCxIconComponent {
 @Component({
   selector: 'cx-quote-header-buyer-edit',
   template: '',
-  standalone: false,
+  imports: [I18nTestingModule, CardModule],
 })
 class MockQuoteHeaderBuyerEditComponent {
   @Input() content: EditCard | null;
@@ -101,8 +101,9 @@ describe('QuoteHeaderOverviewComponent', () => {
   beforeEach(waitForAsync(() => {
     initMocks();
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule, CardModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
+        CardModule,
         QuoteHeaderOverviewComponent,
         MockCxIconComponent,
         MockQuoteActionsLinkComponent,

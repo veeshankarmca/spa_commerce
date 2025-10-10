@@ -44,8 +44,15 @@ describe('VisualPickingProductFilterComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [VisualPickingProductFilterComponent, MockTranslatePipe],
-      imports: [I18nModule, CommonModule, FormsModule, UrlModule, IconModule],
+      imports: [
+        I18nModule,
+        CommonModule,
+        FormsModule,
+        UrlModule,
+        IconModule,
+        VisualPickingProductFilterComponent,
+        MockTranslatePipe,
+      ],
       providers: [
         {
           provide: VisualPickingProductFilterService,

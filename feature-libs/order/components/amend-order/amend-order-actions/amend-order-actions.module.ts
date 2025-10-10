@@ -18,8 +18,8 @@ import { BtnLikeLinkModule } from '@spartacus/storefront';
     UrlModule,
     I18nModule,
     BtnLikeLinkModule,
+    AmendOrderActionsComponent,
   ],
-  declarations: [AmendOrderActionsComponent],
   exports: [AmendOrderActionsComponent],
 })
 export class AmendOrderActionsModule {}

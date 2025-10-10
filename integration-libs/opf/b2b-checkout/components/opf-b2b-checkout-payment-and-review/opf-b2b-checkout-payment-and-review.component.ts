@@ -9,6 +9,16 @@ import { Cart } from '@spartacus/cart/base/root';
 import { CheckoutStepType } from '@spartacus/checkout/base/root';
 import { normalizeEmpty } from '@spartacus/core';
 import { OpfCheckoutPaymentAndReviewComponent } from '@spartacus/opf/checkout/components';
+import { NgIf, NgClass, AsyncPipe } from '@angular/common';
+import { OpfCheckoutReviewCardComponent } from '@spartacus/opf/checkout/components';
+import { OpfCheckoutTermsAndConditionsAlertComponent } from '@spartacus/opf/checkout/components';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { OpfCheckoutBillingAddressFormComponent } from '@spartacus/opf/checkout/components';
+import { OpfCheckoutPaymentsComponent } from '@spartacus/opf/checkout/components';
+import { OpfCheckoutReviewCartDetailsComponent } from '@spartacus/opf/checkout/components';
+import { TranslatePipe } from '@spartacus/core';
+import { UrlPipe } from '@spartacus/core';
 import { Card } from '@spartacus/storefront';
 import { combineLatest, filter, map, Observable, take } from 'rxjs';
 
@@ -16,7 +26,21 @@ import { combineLatest, filter, map, Observable, take } from 'rxjs';
   selector: 'cx-opf-b2b-checkout-payment-and-review',
   templateUrl: './opf-b2b-checkout-payment-and-review.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [
+    NgIf,
+    OpfCheckoutReviewCardComponent,
+    OpfCheckoutTermsAndConditionsAlertComponent,
+    NgClass,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterLink,
+    OpfCheckoutBillingAddressFormComponent,
+    OpfCheckoutPaymentsComponent,
+    OpfCheckoutReviewCartDetailsComponent,
+    AsyncPipe,
+    TranslatePipe,
+    UrlPipe,
+  ],
 })
 export class OpfB2bCheckoutPaymentAndReviewComponent
   extends OpfCheckoutPaymentAndReviewComponent

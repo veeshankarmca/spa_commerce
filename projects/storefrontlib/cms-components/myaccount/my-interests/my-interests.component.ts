@@ -24,6 +24,17 @@ import {
 } from '@spartacus/core';
 import { combineLatest, Observable } from 'rxjs';
 import { map, tap } from 'rxjs/operators';
+import { NgIf, NgFor, AsyncPipe } from '@angular/common';
+import { SortingComponent } from '../../../shared/components/list-navigation/sorting/sorting.component';
+import { PaginationComponent } from '../../../shared/components/list-navigation/pagination/pagination.component';
+import { FeatureDirective } from '@spartacus/core';
+import { RouterLink } from '@angular/router';
+import { MediaComponent } from '../../../shared/components/media/media.component';
+import { AtMessageDirective } from '../../../shared/components/assistive-technology-message/assistive-technology-message.directive';
+import { SpinnerComponent } from '../../../shared/components/spinner/spinner.component';
+import { TranslatePipe } from '@spartacus/core';
+import { CxDatePipe } from '@spartacus/core';
+import { UrlPipe } from '@spartacus/core';
 
 interface ProductInterestSearchResultUI extends ProductInterestSearchResult {
   results?: (ProductInterestEntryRelation & {
@@ -35,7 +46,23 @@ interface ProductInterestSearchResultUI extends ProductInterestSearchResult {
   selector: 'cx-my-interests',
   templateUrl: './my-interests.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: false,
+  imports: [
+    NgIf,
+    SortingComponent,
+    PaginationComponent,
+    FeatureDirective,
+    NgFor,
+    RouterLink,
+    MediaComponent,
+    AtMessageDirective,
+    SpinnerComponent,
+    AsyncPipe,
+    TranslatePipe,
+    CxDatePipe,
+    UrlPipe,
+
+    CxDatePipe,
+  ],
 })
 export class MyInterestsComponent implements OnInit, OnDestroy {
   private DEFAULT_PAGE_SIZE = 10;

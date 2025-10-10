@@ -28,8 +28,7 @@ describe('PunchoutButtonsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [I18nTestingModule, CommonModule],
-      declarations: [PunchoutButtonsComponent],
+      imports: [I18nTestingModule, CommonModule, PunchoutButtonsComponent],
       providers: [
         { provide: PunchoutFacade, useClass: MockPunchoutFacade },
         {

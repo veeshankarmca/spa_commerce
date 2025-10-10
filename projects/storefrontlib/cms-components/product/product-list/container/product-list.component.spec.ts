@@ -35,7 +35,13 @@ const mockProducts = [
 @Component({
   selector: 'cx-star-rating',
   template: '',
-  standalone: false,
+  imports: [
+    ListNavigationModule,
+    FormsModule,
+    I18nTestingModule,
+    InfiniteScrollModule,
+    SpinnerModule,
+  ],
 })
 class MockStarRatingComponent {
   @Input() rating;
@@ -54,7 +60,13 @@ class MockPageLayoutService {
 @Component({
   template: '',
   selector: 'cx-product-list-item',
-  standalone: false,
+  imports: [
+    ListNavigationModule,
+    FormsModule,
+    I18nTestingModule,
+    InfiniteScrollModule,
+    SpinnerModule,
+  ],
 })
 class MockProductListItemComponent {
   @Input() product: any;
@@ -64,7 +76,13 @@ class MockProductListItemComponent {
 @Component({
   template: '',
   selector: 'cx-product-grid-item',
-  standalone: false,
+  imports: [
+    ListNavigationModule,
+    FormsModule,
+    I18nTestingModule,
+    InfiniteScrollModule,
+    SpinnerModule,
+  ],
 })
 class MockProductGridItemComponent {
   @Input() product: any;
@@ -74,14 +92,17 @@ class MockProductGridItemComponent {
 @Component({
   selector: 'cx-product-scroll',
   template: '',
-  standalone: false,
+  imports: [
+    ListNavigationModule,
+    FormsModule,
+    I18nTestingModule,
+    InfiniteScrollModule,
+    SpinnerModule,
+  ],
 })
 class MockProductScrollComponent {}
 
-@Pipe({
-  name: 'cxUrl',
-  standalone: false,
-})
+@Pipe({ name: 'cxUrl' })
 class MockUrlPipe implements PipeTransform {
   transform() {}
 }
@@ -89,7 +110,13 @@ class MockUrlPipe implements PipeTransform {
 @Component({
   selector: 'cx-icon',
   template: '',
-  standalone: false,
+  imports: [
+    ListNavigationModule,
+    FormsModule,
+    I18nTestingModule,
+    InfiniteScrollModule,
+    SpinnerModule,
+  ],
 })
 class MockCxIconComponent {
   @Input() type;
@@ -98,7 +125,13 @@ class MockCxIconComponent {
 @Component({
   selector: 'cx-add-to-cart',
   template: '<button>add to cart</button>',
-  standalone: false,
+  imports: [
+    ListNavigationModule,
+    FormsModule,
+    I18nTestingModule,
+    InfiniteScrollModule,
+    SpinnerModule,
+  ],
 })
 class MockAddToCartComponent {
   @Input() product;
@@ -145,6 +178,18 @@ describe('ProductListComponent', () => {
         I18nTestingModule,
         InfiniteScrollModule,
         SpinnerModule,
+        ProductListComponent,
+        ProductFacetNavigationComponent,
+        MockStarRatingComponent,
+        MockAddToCartComponent,
+        MediaComponent,
+        ProductViewComponent,
+        MockProductListItemComponent,
+        MockProductGridItemComponent,
+        MockUrlPipe,
+        MockCxIconComponent,
+        MockFeatureLevelDirective,
+        MockProductScrollComponent,
       ],
       providers: [
         provideRouter([]),
@@ -164,20 +209,6 @@ describe('ProductListComponent', () => {
           provide: GlobalMessageService,
           useClass: MockGlobalMessageService,
         },
-      ],
-      declarations: [
-        ProductListComponent,
-        ProductFacetNavigationComponent,
-        MockStarRatingComponent,
-        MockAddToCartComponent,
-        MediaComponent,
-        ProductViewComponent,
-        MockProductListItemComponent,
-        MockProductGridItemComponent,
-        MockUrlPipe,
-        MockCxIconComponent,
-        MockFeatureLevelDirective,
-        MockProductScrollComponent,
       ],
     }).compileComponents();
   }));

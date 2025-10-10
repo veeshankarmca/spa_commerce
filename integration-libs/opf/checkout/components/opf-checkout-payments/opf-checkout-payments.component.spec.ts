@@ -32,7 +32,7 @@ import { OpfCheckoutPaymentsComponent } from './opf-checkout-payments.component'
 @Component({
   template: '',
   selector: 'cx-pagination',
-  standalone: false,
+  imports: [I18nTestingModule, OpfCheckoutTermsAndConditionsAlertModule],
 })
 class MockPaginationComponent {
   @Input() pagination: PaginationModel;
@@ -42,7 +42,7 @@ class MockPaginationComponent {
 @Component({
   template: '',
   selector: 'cx-opf-checkout-payment-wrapper',
-  standalone: false,
+  imports: [I18nTestingModule, OpfCheckoutTermsAndConditionsAlertModule],
 })
 class MockOpfCheckoutPaymentWrapperComponent {}
 
@@ -116,8 +116,9 @@ describe('OpfCheckoutPaymentsComponent', () => {
       of(mockOpfMetadata)
     );
     await TestBed.configureTestingModule({
-      imports: [I18nTestingModule, OpfCheckoutTermsAndConditionsAlertModule],
-      declarations: [
+      imports: [
+        I18nTestingModule,
+        OpfCheckoutTermsAndConditionsAlertModule,
         OpfCheckoutPaymentsComponent,
         MockOpfCheckoutPaymentWrapperComponent,
         MockPaginationComponent,

@@ -44,12 +44,14 @@ describe('StockNotificationDialogComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [
+      imports: [
+        I18nTestingModule,
+        SpinnerModule,
+        UrlTestingModule,
         StockNotificationDialogComponent,
         FocusDirective,
         MockFeatureDirective,
       ],
-      imports: [I18nTestingModule, SpinnerModule, UrlTestingModule],
       providers: [
         { provide: LaunchDialogService, useClass: MockLaunchDialogService },
         { provide: UserInterestsService, useValue: interestsService },
