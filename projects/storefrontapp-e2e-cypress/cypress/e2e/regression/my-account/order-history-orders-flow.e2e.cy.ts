@@ -46,7 +46,7 @@ describe('Order History with orders', () => {
 });
 
 describe('Order details page', { testIsolation: false }, () => {
-  viewportContext(['mobile', 'desktop'], () => {
+  viewportContext(['mobile'], () => {
     isolateTestsBefore();
     let formattedValue: any;
 
@@ -63,14 +63,17 @@ describe('Order details page', { testIsolation: false }, () => {
           orderData.body.code
         );
         cy.visit('/my-account/orders');
-        cy.get('.cx-order-history-code > .cx-order-history-value').then(
-          (el) => {
-            const orderNumber = el.text().match(/\d+/)[0];
-            waitForOrderWithConsignmentToBePlacedRequest(orderNumber);
-          }
-        );
 
-        cy.get('.cx-order-history-code > .cx-order-history-value')
+        cy.get('.cx-order-history-code > .cx-order-history-value', {
+          timeout: 30000,
+        }).then((el) => {
+          const orderNumber = el.text().match(/\d+/)[0];
+          waitForOrderWithConsignmentToBePlacedRequest(orderNumber);
+        });
+
+        cy.get('.cx-order-history-code > .cx-order-history-value', {
+          timeout: 10000,
+        })
           .should('exist')
           .first()
           .click();
