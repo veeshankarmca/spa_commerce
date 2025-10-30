@@ -377,6 +377,7 @@ if (environment.cpq) {
         navigationMenuCloseOnSameLinkClick: true,
         enableQuotePurchaseOrderNumber: false,
         enableReturnOrderReturnableQuantityConsigmentFallback: true,
+        occWithCredentialsByDefault: false,
       };
       return appFeatureToggles;
     }),

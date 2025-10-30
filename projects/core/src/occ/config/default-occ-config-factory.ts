@@ -1,0 +1,22 @@
+/*
+ * SPDX-FileCopyrightText: 2025 SAP Spartacus team <spartacus-team@sap.com>
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { inject } from '@angular/core';
+import { FeatureToggles } from '@spartacus/core';
+import { defaultOccConfig } from './default-occ-config';
+import { OccConfig } from './occ-config';
+
+export function defaultOccConfigFactory(): OccConfig {
+  const { occWithCredentialsByDefault } = inject(FeatureToggles);
+  const config = { ...defaultOccConfig };
+
+  if (occWithCredentialsByDefault) {
+    if (config.backend?.occ) {
+      config.backend.occ.useWithCredentials = true;
+    }
+  }
+  return config;
+}

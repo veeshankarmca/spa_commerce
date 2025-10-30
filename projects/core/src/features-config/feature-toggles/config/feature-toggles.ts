@@ -612,6 +612,15 @@ export interface FeatureTogglesInterface {
    * Affects: `ReturnOrderComponent`
    */
   enableReturnOrderReturnableQuantityConsigmentFallback?: boolean;
+  /**
+   * Enables the `withCredentials` flag for OCC requests.
+   *
+   * When enabled, each request will include authentication cookies (such as the `ROUTE` cookie), ensuring session stickiness between the client and the same backend node.
+   * This is critical for maintaining performance and consistency under load-balanced environments.
+   *
+   * Affects: `WithCredentialsInterceptor`
+   */
+  occWithCredentialsByDefault?: boolean;
 }
 
 export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
@@ -692,4 +701,5 @@ export const defaultFeatureToggles: Required<FeatureTogglesInterface> = {
   navigationMenuCloseOnSameLinkClick: false,
   enableQuotePurchaseOrderNumber: false,
   enableReturnOrderReturnableQuantityConsigmentFallback: false,
+  occWithCredentialsByDefault: false,
 };
